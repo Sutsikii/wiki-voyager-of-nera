@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nunure</title>
+<meta name="claude:search" content="Guide et wiki en français du jeu Voyagers of Nera, fait par des joueurs. L'accueil est une carte 3D où un bateau va d'île en île, avec jour, couchant et nuit. Chaque île ouvre une rubrique : crafts, ressources, cuisine, bestiaire, esprits, biomes, plongée, bateaux, combat, astuces. Fiches avec modèles 3D à faire tourner, liste de courses, carnet de créatures et recherche. Fan wiki, soluce.">
+<meta name="description" content="Le guide en français de Voyagers of Nera : crafts, ressources, bestiaire, esprits, biomes, plongée et astuces.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,800;1,400&family=Platypi:wght@500;700;800&display=swap">
+<link rel="icon" type="image/svg+xml" href="img/ui/nunure.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="carte">
+<header id="barre">
+  <button class="b-menu ouvre-menu" aria-label="Menu"><i></i></button>
+  <a class="logo" href="#carte"><img src="img/ui/nunure-p.svg" alt="" width="42" height="42"><span>Nunure</span></a>
+  <button class="cherche ouvre-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Cherche un objet, une créature...</span><kbd>/</kbd></button>
+  <button class="b-liste ouvre-liste">Ma liste<b class="n-liste" hidden></b></button>
+</header>
+<div id="accueil">
+  <div id="hero">
+    <div id="titre"><h1><img src="img/ui/nunure-b.svg" alt="">Nunure</h1><p>Le guide français de Voyagers of Nera qui a tout avalé. Choisis une île, le bateau t'y emmène.</p></div>
+    <nav id="iles" aria-label="Rubriques sur la carte"></nav>
+    <div id="heure" role="group" aria-label="Moment de la journée"><button data-h="jour">Jour</button><button data-h="couchant">Couchant</button><button data-h="nuit">Nuit</button></div>
+    <p id="perles"></p>
+  </div>
+  <div class="in page">
+    <section class="bloc nu"><h2>Reprends où tu en étais</h2><div class="trois" id="resume"></div></section>
+    <section class="bloc nu"><h2>Tout le guide</h2><div id="rubriques"></div></section>
+    <section class="bloc nu"><div class="titre-lien"><h2>Quoi de neuf dans le jeu</h2><a class="gros pale" href="#patchs">Tous les patch notes</a></div><div class="trois">
+      <a class="neuf" href="#creature-kraken-des-abysses"><span class="ico moyenne" data-m="bete:kraken-des-abysses"></span><small>3 décembre 2026</small><b>Créatures et Krakens</b><span>Le Kraken et Rua débarquent, avec les figures en Vogueur et quatre modes de difficulté.</span></a>
+      <a class="neuf" href="#ressource-effilithe"><span class="ico moyenne" data-m="objet:Sharpstone"></span><small>10 décembre 2026</small><b>Plus d'effilithe</b><span>De nouveaux gisements dans l'Étreinte, et un Kraken moins envahissant.</span></a>
+      <a class="neuf" href="#plongee"><span class="ico moyenne" data-m="ile:plongee"></span><small>25 juin 2026</small><b>Les Abysses</b><span>Ruines englouties, masques et couteaux de plongée, et de nouvelles créatures.</span></a>
+    </div></section>
+  </div>
+</div>
+<div id="wiki"><nav id="cote" aria-label="Rubriques"></nav><main id="corps" tabindex="-1"></main></div>
+<footer><div class="in"><p><a href="#signaler">Signaler une erreur, un glitch ou une info</a></p><p>Guide de fans, indépendant de Treehouse Games et de Fireshine Games. Les icônes, les modèles 3D et la carte viennent de Voyagers of Nera, © Treehouse Games, utilisés avec leur accord. Les îles de l'accueil sont composées par nous avec les décors du jeu. Notre mascotte est dessinée d'après le nunure du jeu. Les photos viennent du <a href="https://voyagersofnera.com/press">kit presse officiel</a>.</p><p>Sources : <a href="https://steamcommunity.com/app/2686630/allnews/?l=french">notes officielles sur Steam</a>, <a href="https://techraptor.net/gaming/guides/voyagers-of-nera-crafting">guides de TechRaptor</a> pour les ressources et les effets des plats, fichiers du jeu pour les recettes et les constructions, et des joueurs du <a href="https://steamcommunity.com/app/2686630/discussions/">forum Steam</a>.</p></div></footer>
+<nav id="bas" aria-label="Navigation rapide"><a href="#carte">Carte</a><a href="#crafts" data-r="crafts">Crafts</a><button class="ouvre-q">Chercher</button><a href="#bestiaire" data-r="bestiaire">Bestiaire</a><button class="ouvre-liste">Liste<b class="n-liste" hidden></b></button></nav>
+<dialog id="cherche" aria-label="Chercher"><div class="haut"><input id="q" type="search" placeholder="Planeur, kraken, sharpstone..." autocomplete="off" aria-label="Chercher dans le guide"><button class="fermer">Fermer</button></div><div id="res"></div></dialog>
+<dialog id="ma-liste" aria-label="Ma liste"><div class="haut"><h2>Ma liste</h2><button class="fermer">Fermer</button></div><div id="liste-corps"></div></dialog>
+<dialog id="tiroir" aria-label="Menu"><div class="haut"><h2>Menu</h2><button class="fermer">Fermer</button></div><nav></nav></dialog>
+<dialog id="grande-photo" aria-label="Image en grand"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="donnees.js"></script>
+<script src="patchs.js"></script>
+<script src="tresor.js"></script>
+<script src="planches.js"></script>
+<script src="eau.js"></script>
+<script src="carte.js"></script>
+<script src="glitch3d.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
