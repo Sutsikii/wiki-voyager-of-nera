@@ -2,6 +2,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { astuces } from "../../src/data/astuces";
 import { creatures } from "../../src/data/creatures";
+import { esprits } from "../../src/data/esprits";
 import { familles } from "../../src/data/familles";
 import points from "../../src/data/generated/points.json";
 import type { PointCarte } from "../../src/data/types";
@@ -59,7 +60,8 @@ describe("chaque nom anglais mène à un objet du guide", () => {
 describe("les images existent", () => {
   it("icônes des objets et des créatures", () => {
     const objets = [...recettes, ...ressources, ...plats].map((o) => iconeObjet(o.en));
-    expect(sansIcone([...objets, ...creatures.map(iconeCreature)])).toEqual([]);
+    const competences = esprits.competences.map((c) => `competence:${c.id}`);
+    expect(sansIcone([...objets, ...creatures.map(iconeCreature), ...competences])).toEqual([]);
   });
   it("photos", () => {
     const fichiers = readdirSync("public/img/photos").map((f) => f.replace(".webp", ""));
@@ -97,6 +99,18 @@ describe("cohérence", () => {
         h.startsWith("objet:") ? inconnus([h.slice(6)]).length : !trouverRoute(h.replace("#", "")),
       ),
     ).toEqual([]);
+  });
+  it("chaque compétence d'esprit s'apprend auprès d'un esprit de la carte, dans le même biome", () => {
+    const noms: Record<string, string> = {
+      etreinte: "Étreinte",
+      recif: "Canyon de corail",
+      grandbois: "Grand-Bois",
+    };
+    const surLaCarte = (points.points as PointCarte[])
+      .filter((p) => p.c === "esprit" && p.d?.includes("il t'apprend l") && !p.t.endsWith("savoir"))
+      .map((p) => `${p.t.replace("Esprit : ", "")}, ${noms[p.b!]}`);
+    const dansLeGuide = esprits.competences.filter((c) => !c.ancestrale).map((c) => `${c.nom}, ${c.biome}`);
+    expect(surLaCarte.sort()).toEqual(dansLeGuide.sort());
   });
   it("aucune astuce n'est en double", () => expect(doublons(astuces.map((a) => a.titre))).toEqual([]));
 });

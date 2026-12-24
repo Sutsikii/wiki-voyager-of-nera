@@ -659,7 +659,22 @@
 "carte:depart": [10,16],
 "carte:rose": [10,17],
 "carte:zone": [10,18],
-"carte:moi": [10,19]
+"carte:moi": [10,19],
+"competence:dome-de-la-terre": [10,20],
+"competence:feu-spirituel": [10,21],
+"competence:puits-de-printemps": [10,22],
+"competence:trait-de-foudre": [10,23],
+"competence:flechette-de-feu": [10,24],
+"competence:trait-de-feu": [10,25],
+"competence:souffle-des-esprits": [10,26],
+"competence:vent-arriere": [10,27],
+"competence:risee": [10,28],
+"competence:fende-terre": [10,29],
+"competence:abondance-de-nera": [10,30],
+"competence:torrent": [10,31],
+"competence:esprit-ancestral-de-l-ocean": [10,32],
+"competence:esprit-ancestral-du-vent": [10,33],
+"competence:esprit-ancestral-de-la-terre": [10,34]
 },
 "tours": {
 "objet:Twine": ["o00",0,1,0.98,0.854,4],

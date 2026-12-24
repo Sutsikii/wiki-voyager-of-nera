@@ -1,5 +1,6 @@
 import { astuces } from "../../data/astuces";
 import { creatures } from "../../data/creatures";
+import { esprits } from "../../data/esprits";
 import { familles } from "../../data/familles";
 import points from "../../data/generated/points.json";
 import { glitchs } from "../../data/glitchs";
@@ -94,6 +95,14 @@ export const entrees: Entree[] = [
       glitch.texte,
       ...glitch.etapes.flatMap(({ titre, texte, touches }) => [titre, texte, ...touches]),
     ),
+  })),
+  ...esprits.competences.map((competence) => ({
+    titre: competence.nom,
+    genre: "Compétence",
+    lien: "#esprits",
+    icone: `competence:${competence.id}`,
+    texte: enTexte("capacité compétence spirituelle", competence.en, competence.effet),
+    bloc: "s-competences",
   })),
   ...familles.map((famille) => ({
     titre: famille.titre,
