@@ -57,6 +57,9 @@ Du CSS simple, découpé par partie et numéroté dans l'ordre de chargement : �
 - `tests/unitaires/donnees.test.ts` : les liens entre fiches, les icônes, les photos, les doublons.
 - `tests/unitaires/pages.test.tsx` : chaque adresse s'affiche, sans lien mort.
 - `tests/unitaires/recherche.test.tsx` et `lib.test.ts` : la recherche et les calculs.
+- `tests/unitaires/progression.test.ts` : la progression déjà enregistrée chez les joueurs se relit, et aucun lien déjà partagé ne casse. Les adresses publiées sont dans `adresses-partagees.json`.
+- `tests/unitaires/carte.test.ts` : les points de la carte interactive et leur partage.
+- `tests/unitaires/gestes.test.tsx` et `signalement.test.tsx` : listes, filtres, repas, cases à cocher et formulaire.
 - `tests/e2e/` : les gestes principaux, dans un vrai navigateur, sur ordinateur et téléphone.
 
 GitHub les relance à chaque PR (`.github/workflows/ci.yml`). Ce fichier ne met rien en ligne.
