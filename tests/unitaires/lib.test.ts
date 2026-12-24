@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import type { Ingredient } from "../../src/data/types";
 import { ingredientsPour, totalARamasser } from "../../src/lib/fabrication";
 import { creerMagasin } from "../../src/lib/magasin";
 import { lireStockage } from "../../src/lib/stockage";
@@ -22,6 +23,15 @@ describe("fabrication", () => {
       [2, "Wood"],
     ]);
     expect(totalARamasser([[6, "Bone Nails"]])).toEqual([["Deepling Bones", 4]]);
+  });
+  it("partage un lot entre plusieurs crafts", () => {
+    const os = (...besoins: Ingredient[]) =>
+      totalARamasser(besoins).find(([en]) => en === "Deepling Bones")?.[1];
+    // 2 clous par meuble, et 5 clous par lot de 2 os.
+    expect(os([1, "Wooden Bench"], [1, "Wooden Chair"])).toBe(2);
+    expect(os([3, "Wooden Bench"])).toBe(4);
+    // Des clous voulus en plus sont pris dans le même lot.
+    expect(os([1, "Wooden Bench"], [3, "Bone Nails"])).toBe(2);
   });
 });
 
