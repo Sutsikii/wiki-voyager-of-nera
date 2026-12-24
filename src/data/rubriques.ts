@@ -12,6 +12,7 @@ export const groupesDeRubriques: { titre: string; rubriques: Rubrique[] }[] = [
     titre: "Commencer",
     rubriques: [
       { id: "debuter", nom: "Première heure", couleur: "#7ff0dc" },
+      { id: "niveau", nom: "Ton niveau", couleur: "#ffc08a" },
       { id: "base", nom: "Ta base", couleur: "#6be8c8" },
       { id: "bateaux", nom: "Bateaux", couleur: "#4fdcd8" },
     ],

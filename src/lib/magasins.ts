@@ -24,6 +24,9 @@ export const menuDuRepas = creerMagasin<string[]>(["roasted-fish", "roasted-shel
 export const AUCUN_FILTRE = { t: "", s: "", n: 24, q: "" };
 export const filtresCrafts = creerMagasin(AUCUN_FILTRE, "nera-filtres2");
 
+/** Niveau donné sur la page « Ton niveau ». 0 : pas encore dit. */
+export const niveauDuJoueur = creerMagasin(0, "nera-niveau");
+
 /** Brouillon du formulaire « Nous aider ». */
 export interface Signalement {
   sorte: string;
