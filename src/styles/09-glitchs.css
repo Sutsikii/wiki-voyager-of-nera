@@ -1,0 +1,136 @@
+.glitchs {
+  display: grid;
+  gap: 22px;
+  margin: 16px 0;
+}
+.glitch {
+  background: var(--pierre);
+  border-radius: 6px;
+  box-shadow: 0 5px 0 #0a1318;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+}
+.glitch h3 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+.scene {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.scene svg {
+  display: block;
+  width: 100%;
+}
+.cinema {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+.scene {
+  width: 100%;
+}
+.perso {
+  transition: transform 0.95s cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+.fusee .perso {
+  transition: transform 0.7s cubic-bezier(0.1, 0.75, 0.3, 1);
+}
+.planche {
+  opacity: 0;
+}
+.fusee .planche {
+  opacity: 1;
+}
+.fusee .regard {
+  opacity: 0;
+}
+.ciel {
+  transition: fill 0.7s;
+}
+.etoiles {
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.espace .ciel {
+  fill: #101a52;
+}
+.espace .etoiles {
+  opacity: 1;
+}
+.profs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.profs button {
+  border: 0;
+  border-radius: 4px;
+  background: #1d2e36;
+  font: 700 17px var(--ed);
+  min-height: 44px;
+  padding: 0 14px;
+  box-shadow: 0 4px 0 var(--ombre);
+}
+.profs button:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+.profs [aria-pressed="true"] {
+  background: var(--nuit);
+  color: #fff;
+  box-shadow: 0 4px 0 #060d11;
+}
+.prof-dit {
+  margin: 0;
+  font-weight: 800;
+  text-align: center;
+  min-height: 3.1em;
+}
+.pas {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+.pas button {
+  width: 100%;
+  border: 0;
+  background: #1d2e36;
+  border-radius: 4px;
+  padding: 10px 14px;
+  text-align: left;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  line-height: 1.35;
+}
+.pas button > b {
+  font: 700 26px var(--ed);
+  color: var(--bleu);
+  min-width: 20px;
+}
+.pas strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 19px var(--ed);
+}
+.pas kbd {
+  background: var(--pierre);
+  min-height: 28px;
+  height: 28px;
+  font-size: 16px;
+  box-shadow: 0 3px 0 var(--ombre);
+}
+.pas [aria-pressed="true"] {
+  background: var(--soleil);
+  color: var(--encre);
+}
+.pas [aria-pressed="true"] > b {
+  color: var(--ink);
+}

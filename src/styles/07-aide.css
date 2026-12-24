@@ -1,0 +1,236 @@
+/* Nous aider */
+#signal ~ aside {
+  margin-top: min(150px, 34vw);
+  top: 236px;
+}
+@media (max-width: 820px) {
+  #signal ~ aside {
+    position: relative;
+    top: 0;
+  }
+}
+.dodo {
+  position: absolute;
+  right: 14px;
+  bottom: calc(100% - 9px);
+  width: min(350px, 84%);
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.dodo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+  animation: souffle 3.6s ease-in-out infinite;
+  filter: drop-shadow(0 5px 3px #0007);
+}
+.dodo img + img {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.dodo.reveil img {
+  visibility: hidden;
+}
+.dodo.reveil img + img {
+  visibility: visible;
+}
+.dodo:focus-visible {
+  outline: 3px solid var(--lagon);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+@keyframes souffle {
+  50% {
+    transform: scale(1.008, 1.045);
+  }
+}
+.dodo i {
+  position: absolute;
+  left: 24%;
+  top: -2%;
+  font: 700 20px var(--ed);
+  color: var(--ink);
+  opacity: 0;
+  animation: ronfle 3.6s linear infinite;
+}
+.dodo i:nth-of-type(2) {
+  animation-delay: 1.2s;
+}
+.dodo i:nth-of-type(3) {
+  animation-delay: 2.4s;
+}
+.dodo.reveil i {
+  display: none;
+}
+@keyframes ronfle {
+  0% {
+    opacity: 0;
+    transform: translate(0, 14px) scale(0.7);
+  }
+  20%,
+  65% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-26px, -34px) scale(1.5);
+  }
+}
+.ronchon {
+  position: absolute;
+  left: 14px;
+  bottom: calc(100% + min(132px, 31vw));
+  margin: 0;
+  background: var(--ink);
+  color: var(--encre);
+  font-weight: 800;
+  line-height: 1.25;
+  padding: 8px 14px;
+  border-radius: 12px 12px 12px 3px;
+  max-width: 75%;
+  pointer-events: none;
+}
+.ronchon:empty {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dodo img,
+  .dodo i {
+    animation: none;
+  }
+  .dodo i {
+    opacity: 0.8;
+  }
+  .dodo i:nth-of-type(2) {
+    transform: translate(-14px, -14px) scale(1.2);
+  }
+  .dodo i:nth-of-type(3) {
+    transform: translate(-26px, -30px) scale(1.4);
+  }
+}
+.aider {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+}
+.aider form {
+  display: grid;
+  gap: 20px;
+}
+.aider fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.aider legend,
+.ligne label {
+  font: 700 21px var(--ed);
+  padding: 0;
+  margin-bottom: 10px;
+  display: block;
+}
+.sortes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sortes input {
+  position: absolute;
+  opacity: 0;
+}
+.sortes span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 4px;
+  background: var(--pierre);
+  font: 700 18px var(--ed);
+  box-shadow: 0 4px 0 var(--ombre);
+  cursor: pointer;
+}
+.sortes :checked + span {
+  background: var(--nuit);
+  color: #fff;
+  box-shadow: 0 4px 0 #060d11;
+}
+.sortes :focus-visible + span {
+  outline: 3px solid var(--corail);
+  outline-offset: 3px;
+}
+.ligne input,
+.ligne textarea,
+.ligne select {
+  width: 100%;
+  border: 0;
+  border-radius: 4px;
+  background: var(--pierre);
+  box-shadow: 0 4px 0 var(--ombre);
+  padding: 13px 18px;
+  font: inherit;
+  min-height: 52px;
+  color: inherit;
+  resize: vertical;
+}
+.deux {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: end;
+}
+#glitch-plus {
+  display: grid;
+  gap: 20px;
+}
+.faute {
+  color: #ff9d86;
+  font-weight: 800;
+  margin: 10px 0 0;
+}
+.envoi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+.envoi p {
+  margin: 0;
+  font-weight: 800;
+}
+.aider aside {
+  background: var(--pierre);
+  border-radius: 6px;
+  box-shadow: 0 5px 0 var(--ombre);
+  padding: 22px 24px;
+  position: sticky;
+  top: 88px;
+}
+.aider aside h2 {
+  font-size: 24px;
+}
+#apercu {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    16px/1.5 "Nunito",
+    sans-serif;
+  background: var(--foam);
+  border-radius: 4px;
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+.aider .bloc {
+  grid-column: 1/-1;
+}
+#rubriques > div:nth-child(5) {
+  grid-column: 1/-1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+#rubriques > div:nth-child(5) h2 {
+  grid-column: 1/-1;
+}

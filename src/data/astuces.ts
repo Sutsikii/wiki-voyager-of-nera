@@ -1,0 +1,32 @@
+import type { Astuce } from "./types";
+
+/** Les astuces de la page « Astuces et glitchs ». */
+export const astuces: Astuce[] = [
+  { categorie: "Exploration", titre: "Le mini jump boost", texte: "Un rocher est un peu trop haut ? Saute, puis fais un clic droit pour ouvrir ton Planeur : tu montes légèrement plus haut. Pratique pour passer vite un obstacle quand tu es bloqué.", source: "Trouvé en jouant" },
+  { categorie: "Combat", titre: "Retourne les explosions", texte: "Les ennemis instables blessent leurs alliés en explosant. Amène-les au milieu du groupe.", source: "officiel" },
+  { categorie: "Combat", titre: "Bouclier sous l'eau", texte: "Depuis juin 2026, tu peux bloquer et parer en plongée.", source: "officiel" },
+  { categorie: "Combat", titre: "Protège ton armure", texte: "Elle ne s'use que sur les coups non bloqués.", source: "officiel" },
+  { categorie: "Combat", titre: "Deux plats à la fois", texte: "Le poisson rôti et le crustacé rôti donnent chacun +75 de santé max. C'est le meilleur combo du feu de camp.", source: "guide 2025" },
+  { categorie: "Bateau", titre: "Un bateau coulé se récupère", texte: "Tu as 1 heure. Un Glyphe d'émersion mineur le ramène à mi-vie, le majeur à pleine vie. Le contenu est sauvé.", source: "officiel" },
+  { categorie: "Bateau", titre: "Trois voiles pour la vitesse max", texte: "Au-delà, ça ne sert plus. Éclaireur 800, Skiff 750, Barge 700.", source: "officiel, décembre 2025" },
+  { categorie: "Bateau", titre: "Résonateur des marées", texte: "Il consomme des Cristaux des marées et appelle des raies spirituelles qui accélèrent le bateau.", source: "officiel" },
+  { categorie: "Bateau", titre: "Pierre de vision", texte: "Pour regarder sous le bateau ou de très haut sans lâcher la barre.", source: "officiel" },
+  { categorie: "Bateau", titre: "Couchette loin du bord", texte: "Trop près du bord, tu peux tomber à l'eau en réapparaissant.", source: "officiel, bug connu en 2025" },
+  { categorie: "Construction", titre: "Pipette cachée", texte: "En mode placement, vise une pièce et fais un clic molette pour la copier. Aucun bouton ne l'indique en jeu.", source: "officiel" },
+  { categorie: "Construction", titre: "Pas de gravité", texte: "Tes constructions n'ont pas besoin de soutien.", source: "joueurs, 2025" },
+  { categorie: "Construction", titre: "Construis sur du vide", texte: "Arbres et buissons repoussent, même dans ta maison.", source: "joueurs, 2025" },
+  { categorie: "Construction", titre: "Un Refuge contre les ennemis", texte: "Dès le premier palier de sanctuaire, plus aucun ennemi n'apparaît dans le rayon de ton Refuge.", source: "Officiel, mars 2026" },
+  { categorie: "Construction", titre: "Un Refuge près de ta récolte", texte: "Tu as droit à deux Refuges dès le début. Poses-en un près d'un bon coin, comme l'île du Croissant, pour récolter tranquille.", source: "Idée à tester" },
+  { categorie: "Récolte", titre: "Double tes ateliers lents", texte: "Métier à tisser et fourneau prennent du temps : construis-en deux.", source: "guide 2025" },
+  { categorie: "Récolte", titre: "Ramassage de zone", texte: "Abondance de Néra ramasse toutes les ressources autour de toi, et le rayon grandit avec ta Puissance.", source: "officiel, décembre 2025" },
+  { categorie: "Récolte", titre: "La ficelle au métier", texte: "8 fibres donnent 1 ficelle à l'établi, mais 3 au métier à tisser.", source: "guide 2025" },
+  { categorie: "Récolte", titre: "L'arc contre les oursins", texte: "Fais-les sauter de loin, la glande instable tombe quand même.", source: "guide 2025" },
+  { categorie: "Récolte", titre: "Retourne voir les autels", texte: "Un autel des esprits restauré redonne des cadeaux avec le temps. Il y en a 3 à 4 par biome.", source: "officiel" },
+  { categorie: "Exploration", titre: "Artefacts de Précurseur", texte: "Deux par biome, dans les grandes ruines englouties. Ils réapparaissent, donc pas de panique si tu en as gâché un.", source: "développeurs, forum" },
+  { categorie: "Exploration", titre: "Portes à code", texte: "La carte en montre 8. Le code est sur une note, dans le même biome que la porte.", source: "officiel" },
+  { categorie: "Exploration", titre: "Méduse en pause", texte: "Après une décharge, elle est inoffensive un moment.", source: "officiel" },
+  { categorie: "Fun", titre: "Le canon à potes", texte: "Installe un allié dans le canon en bois et tire. Prévu par les développeurs, et ça marche aussi à terre.", source: "officiel, décembre 2025" },
+  { categorie: "Fun", titre: "Circuit de vogueur", texte: "Rampes, anneaux et portes de course avec chrono intégré.", source: "officiel" },
+  { categorie: "Fun", titre: "Panneaux à mèmes", texte: "Les panneaux à écrire sont disponibles dès le début.", source: "officiel" },
+  { categorie: "Fun", titre: "Tambours", texte: "Récompense d'exploration : clique dessus pour jouer un rythme.", source: "officiel" },
+];

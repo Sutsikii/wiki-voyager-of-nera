@@ -1,0 +1,374 @@
+/* ---- Matières du jeu ---- */
+body {
+  background: var(--foam) radial-gradient(circle at 50% 0, #22363f, #16232b 70%) fixed;
+  font-family: "Nunito", system-ui, sans-serif;
+}
+#barre {
+  background: #17242b url(/img/ui/barre.webp) center/100% 100%;
+  color: var(--ink);
+}
+.cherche {
+  background: var(--nuit);
+  box-shadow: inset 0 0 0 2px #36505a;
+  color: var(--gris);
+}
+.cherche svg {
+  stroke: var(--turq);
+}
+kbd {
+  background: #33505b;
+  color: var(--ink);
+}
+.b-liste,
+.gros,
+.suite {
+  border-radius: 0;
+  background: url(/img/ui/b-actif.webp) center/100% 100%;
+  box-shadow: none;
+  color: var(--encre);
+  filter: drop-shadow(0 3px 0 #0a1318);
+}
+.gros.pale {
+  background-image: url(/img/ui/b-vif.webp);
+  color: var(--ink);
+}
+.b-liste:hover,
+.gros:hover,
+.suite:hover {
+  filter: drop-shadow(0 3px 0 #0a1318) brightness(1.12);
+}
+.b-liste:active,
+.gros:active {
+  box-shadow: none;
+}
+.suite {
+  background-image: url(/img/ui/b-vif.webp);
+  color: var(--ink);
+}
+.bande {
+  background: #14232b;
+  color: var(--ink);
+  overflow: hidden;
+}
+.bande::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--eau) 34%, #14232b) 0,
+    color-mix(in srgb, var(--eau) 16%, #14232b) 60%,
+    #14232b
+  );
+}
+.bande::after {
+  content: "";
+  position: absolute;
+  right: -20px;
+  top: 16px;
+  width: 1200px;
+  height: 110px;
+  background: url(/img/ui/glyphes.webp);
+  opacity: 0.07;
+}
+.bande .in,
+.bande > svg {
+  position: relative;
+  z-index: 1;
+}
+.bande > svg {
+  position: absolute;
+}
+.bande .ico.grande {
+  filter: drop-shadow(0 12px 16px #0008);
+}
+.reprise,
+.neuf,
+.fiche-b,
+.carte-b,
+.tuile,
+.cbete,
+.ccraft,
+.cress,
+.cplat,
+.astuce,
+.calques,
+.fiche-point,
+.aider aside,
+.palier-dit,
+.glitch,
+.patch,
+.photo,
+.annonces article,
+.faits li,
+.ingr li,
+#rubriques a {
+  background: linear-gradient(170deg, #2a404a, #22343c);
+  box-shadow:
+    0 4px 0 var(--ombre),
+    inset 0 1px 0 #48636d;
+}
+.infos,
+.repas,
+.version {
+  box-shadow: inset 0 0 0 2px #33505b;
+}
+.vue3d {
+  background: radial-gradient(circle at 50% 58%, #9cc7cb 0, #5f8d97 34%, #2f4c57 66%, #1f323b);
+}
+.voie .vue3d {
+  background: radial-gradient(
+    circle at 50% 58%,
+    color-mix(in srgb, var(--c) 45%, #cfe6e4) 0,
+    #3a5966 60%,
+    #1f323b
+  );
+}
+.geste {
+  background: #101b21d9;
+  color: var(--ink);
+}
+.biome,
+.quatre > div {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--c) 30%, #1b2b33),
+    color-mix(in srgb, var(--c) 12%, #1b2b33)
+  );
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, #1b2b33);
+}
+#cote {
+  background: #131f26;
+  box-shadow: inset -2px 0 0 #0a1318;
+}
+#cote a:hover,
+#tiroir nav a:hover {
+  background: #2c434d;
+}
+#cote [aria-current],
+#tiroir [aria-current] {
+  background: url(/img/ui/b-actif.webp) center/100% 100% !important;
+  box-shadow: none;
+  color: var(--encre);
+}
+.onglets button,
+.filtres button,
+.sortes span,
+.version button {
+  background: #2c434d;
+  color: var(--ink);
+}
+.onglets [aria-selected="true"],
+.filtres [aria-pressed="true"],
+.sortes :checked + span {
+  background: var(--soleil);
+  color: var(--encre);
+  box-shadow: 0 4px 0 #1c7f8a;
+}
+input,
+select,
+textarea {
+  color: var(--ink);
+}
+.champ input,
+.champ select,
+.ligne input,
+.ligne textarea,
+.ligne select {
+  background: var(--nuit);
+  box-shadow: inset 0 0 0 2px #36505a;
+}
+select option {
+  background: var(--nuit);
+}
+::placeholder {
+  color: #8ba1a8;
+  opacity: 1;
+}
+input[type="checkbox"] {
+  border-radius: 5px;
+  background: url(/img/ui/gemme-vide.webp) center/contain no-repeat;
+  border: 0;
+}
+input[type="checkbox"]:checked {
+  background: url(/img/ui/gemme.webp) center/contain no-repeat;
+  border: 0;
+}
+input[type="checkbox"]:checked::after {
+  display: none;
+}
+.carte-b:has(:checked) {
+  background: #26474c;
+}
+input[type="range"]::-webkit-slider-thumb {
+  border-radius: 3px;
+  transform: rotate(45deg) scale(0.8);
+  border-color: #cfe6e4;
+}
+.jauge i {
+  background: linear-gradient(90deg, #2aa6b2, #5fe3e4);
+}
+.logo svg path:nth-child(1) {
+  fill: #46cdd6;
+}
+.logo svg path:nth-child(2) {
+  fill: #f3ecd9;
+}
+.logo svg path:nth-child(3) {
+  fill: #c98d4a;
+}
+#titre h1 {
+  letter-spacing: -0.02em;
+  color: #f7f0dd;
+  text-shadow:
+    0 3px 0 #0a1b26,
+    0 10px 26px #06182a99;
+}
+#titre p {
+  background: url(/img/ui/stele.webp) center/100% 100%;
+  color: var(--ink);
+  padding: 14px 20px;
+}
+#iles a {
+  background: url(/img/ui/b-repos.webp) center/100% 100%;
+  color: var(--ink);
+  box-shadow: none;
+  border-radius: 0;
+  padding: 12px 18px;
+  filter: drop-shadow(0 3px 5px #06182a88);
+}
+#iles a.vif {
+  background: url(/img/ui/b-actif.webp) center/100% 100%;
+  color: var(--encre);
+}
+#heure,
+#perles {
+  background: #101b21e6;
+  color: var(--ink);
+  border-radius: 4px;
+}
+#heure button {
+  color: var(--ink);
+}
+#heure button[aria-pressed="true"] {
+  color: var(--encre);
+}
+.point .ico {
+  filter: none;
+}
+.nom-biome {
+  color: #f7f0dd;
+}
+.zoom button {
+  background: var(--pierre);
+  color: var(--ink);
+}
+.puces a,
+.puces span:not(.ico) {
+  background: #2c434d;
+}
+dialog {
+  background: #1b2b33;
+  box-shadow: inset 0 0 0 2px #36505a;
+}
+#res a:hover,
+#res a:focus-visible {
+  background: #2c434d;
+}
+.stats i {
+  color: var(--ink);
+}
+.suivant.rumeur {
+  outline-color: #6f66a8;
+}
+.statut.ok {
+  background: #9fe3b4;
+}
+.genre {
+  background: #33505b;
+}
+.grosse .genre {
+  background: var(--soleil);
+  color: var(--encre);
+}
+.equilibrage .genre {
+  color: var(--encre);
+}
+.pour {
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  #bas {
+    background: #131f26;
+  }
+  #bas > * {
+    color: var(--ink);
+  }
+  #bas button:nth-child(3) {
+    background: var(--soleil);
+    color: var(--encre);
+  }
+}
+
+.ico[data-m^="bete:"],
+.ico[data-m^="esprit:"],
+.ico[data-m^="bateau:"] {
+  background: radial-gradient(circle, #a5cdd0 0, #6f9ba4 38%, #6f9ba400 70%);
+}
+.gauche .photo {
+  margin: 0;
+}
+.cplat[aria-pressed="true"] {
+  background: linear-gradient(#5fdbe0, #3dbcc6);
+}
+.cplat[aria-pressed="true"] :is(small, b),
+.pas [aria-pressed="true"] :is(b, span, strong) {
+  color: var(--encre);
+}
+.cplat[aria-pressed="true"] .stats i {
+  background: #17242b;
+}
+.colonne span {
+  text-shadow: 0 1px 3px #06182a;
+}
+@media (max-width: 640px) {
+  #heure button {
+    font-size: 14px;
+    padding: 0 8px;
+  }
+  .haut #perles {
+    font-size: 13px;
+    padding: 9px 8px;
+    left: 10px;
+  }
+  #heure {
+    right: 10px;
+  }
+}
+.total .ingr :is(a, li, .nolien, b, span) {
+  color: var(--ink);
+}
+.total .petit {
+  color: var(--encre);
+}
+.logo img {
+  width: 42px;
+  height: 42px;
+}
+.logo:has(img) {
+  font-size: 24px;
+  gap: 9px;
+}
+#titre h1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#titre h1 img {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  margin: -0.15em 0;
+  filter: drop-shadow(0 6px 10px #06182a66);
+}

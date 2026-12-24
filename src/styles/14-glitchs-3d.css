@@ -1,0 +1,58 @@
+.glitch.en3d {
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+}
+@media (max-width: 1000px) {
+  .glitch.en3d {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.en3d .scene {
+  aspect-ratio: 16/9;
+  background: linear-gradient(#4f9fdc, #a9dcf2 62%, #d9f1f4);
+  --espace: 0;
+  --noir: 0;
+}
+.en3d .scene svg {
+  display: none;
+}
+.toile3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  z-index: 2;
+}
+.toile3d:active {
+  cursor: grabbing;
+}
+.en3d .scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: var(--espace);
+  background:
+    radial-gradient(circle at 78% 24%, #f3ecd9 0 7%, #f3ecd933 7.6% 9%, #0000 15%),
+    radial-gradient(1.6px 1.6px at 12% 22%, #fff, #0000), radial-gradient(2px 2px at 31% 64%, #fff, #0000),
+    radial-gradient(1.4px 1.4px at 47% 14%, #fff, #0000),
+    radial-gradient(2.4px 2.4px at 61% 78%, #cfe8ff, #0000),
+    radial-gradient(1.6px 1.6px at 88% 66%, #fff, #0000), radial-gradient(2px 2px at 7% 82%, #ffe6b8, #0000),
+    radial-gradient(1.5px 1.5px at 55% 44%, #fff, #0000),
+    radial-gradient(1.8px 1.8px at 22% 40%, #fff, #0000), linear-gradient(#070b24, #12245a);
+}
+.en3d .scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #17252d;
+  opacity: var(--noir);
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .en3d .scene {
+    aspect-ratio: 4/3;
+  }
+}

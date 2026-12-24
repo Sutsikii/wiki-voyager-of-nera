@@ -1,0 +1,63 @@
+import { Icone } from "../../components/Icone";
+import { Jauge } from "../../components/Jauge";
+import { creatures } from "../../data/creatures";
+import { etapes } from "../../data/premiereHeure";
+import { useMagasin } from "../../lib/magasin";
+import { carnet, etapesFaites, maListe } from "../../lib/magasins";
+import { pluriel } from "../../lib/texte";
+
+interface Carte {
+  lien: string;
+  icone: string;
+  titre: string;
+  texte: string;
+  part: number;
+}
+
+function CarteReprise({ lien, icone, titre, texte, part }: Carte) {
+  return (
+    <a className="reprise" href={lien}>
+      <Icone cle={icone} taille="moyenne" />
+      <span>
+        <b>{titre}</b>
+        {texte}
+        <Jauge part={part} />
+      </span>
+    </a>
+  );
+}
+
+/** « Reprends où tu en étais » : la progression enregistrée du joueur. */
+export function Reprise() {
+  const [faites] = useMagasin(etapesFaites);
+  const [croisees] = useMagasin(carnet);
+  const [liste] = useMagasin(maListe);
+  const nombreFaites = etapes.filter(({ id }) => faites[id]).length;
+  const nombreCroisees = creatures.filter(({ id }) => croisees[id]).length;
+  const nombreListe = Object.keys(liste).length;
+  return (
+    <div className="trois" id="resume">
+      <CarteReprise
+        lien="#debuter"
+        icone="ile:debuter"
+        titre="Première heure"
+        texte={`${nombreFaites} étape${pluriel(nombreFaites)} sur ${etapes.length}`}
+        part={nombreFaites / etapes.length}
+      />
+      <CarteReprise
+        lien="#bestiaire"
+        icone="bete:glimmerling"
+        titre="Ton carnet"
+        texte={`${nombreCroisees} créature${pluriel(nombreCroisees)} sur ${creatures.length}`}
+        part={nombreCroisees / creatures.length}
+      />
+      <CarteReprise
+        lien="#crafts"
+        icone="objet:Small Storage Basket"
+        titre="Ta liste"
+        texte={nombreListe ? `${nombreListe} objet${pluriel(nombreListe)} à fabriquer` : "Encore vide"}
+        part={nombreListe ? 1 : 0}
+      />
+    </div>
+  );
+}

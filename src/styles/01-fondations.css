@@ -1,0 +1,163 @@
+/* Habillage repris des menus de Voyagers of Nera : pierre ardoise ébréchée, cyan de mana, texte crème. */
+:root {
+  color-scheme: dark;
+  --foam: #16232b;
+  --ink: #f3ecd9;
+  --gris: #a9bcc1;
+  --lagon: #7fe6e4;
+  --turq: #3cc7d2;
+  --bleu: #62dbe0;
+  --soleil: #46cdd6;
+  --corail: #f0784f;
+  --or: #eec36a;
+  --ombre: #0a1318;
+  --pierre: #24373f;
+  --pierre2: #2c434d;
+  --nuit: #101b21;
+  --encre: #0b1a20;
+  --ed: "Platypi", Georgia, serif;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 84px;
+}
+body {
+  margin: 0;
+  background: var(--foam);
+  color: var(--ink);
+  font:
+    17px/1.55 "Nunito",
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--ed);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 32px;
+}
+h3 {
+  font-size: 22px;
+}
+p {
+  margin: 0 0 0.9em;
+  max-width: 66ch;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--corail);
+  outline-offset: 3px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.in {
+  max-width: 1180px;
+  margin: auto;
+  padding-inline: max(4vw, 16px);
+}
+.en {
+  font:
+    italic 400 0.82em "Nunito",
+    sans-serif;
+  color: var(--gris);
+  letter-spacing: 0;
+}
+.petit {
+  font-size: 15px;
+  color: var(--gris);
+}
+.vide {
+  color: var(--gris);
+  font-style: italic;
+}
+.ico {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+}
+.ico img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ico.moyenne {
+  width: 104px;
+  height: 104px;
+}
+.ico.grande {
+  width: 210px;
+  height: 210px;
+}
+.ico.geante {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  max-width: 340px;
+}
+.vig {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-size: 800% 800%;
+  animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.vue3d.attend canvas {
+  opacity: 0;
+}
+.vue3d canvas {
+  transition: opacity 0.2s;
+}
+.poisson {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 100px;
+  pointer-events: none;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
