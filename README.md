@@ -24,6 +24,16 @@ Puis ouvre l'adresse affichée, en général http://localhost:5173. La page se m
 | `npm run build`    | Construit la version à mettre en ligne, dans `dist/`       |
 | `npm run preview`  | Affiche cette version sur ton ordinateur                   |
 
+### Sans Node.js, avec Docker
+
+Il faut [Docker Desktop](https://www.docker.com/products/docker-desktop/), ouvert.
+
+```
+docker compose up --build
+```
+
+Puis ouvre http://localhost:8080. C'est la version construite, celle qui irait en ligne, visible seulement depuis ton ordinateur. `Ctrl+C` l'arrête. Après un changement, relance la même commande. Pour travailler sur le site, garde `npm run dev`, qui se met à jour tout seul.
+
 ## Où trouver quoi
 
 | Dossier           | Contenu                                                              |
@@ -39,6 +49,7 @@ Puis ouvre l'adresse affichée, en général http://localhost:5173. La page se m
 | `src/styles/`     | Le style                                                             |
 | `public/img/`     | Les images                                                           |
 | `tests/`          | Les tests                                                            |
+| `docker/`         | Les réglages du serveur web utilisé avec Docker                      |
 | `logo/`           | Le logo en SVG et en PNG, pour s'en servir ailleurs que sur le site  |
 
 ## Participer
