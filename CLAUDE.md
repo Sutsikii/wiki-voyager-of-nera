@@ -10,6 +10,7 @@ Les personnes qui contribuent ne sont pas toutes développeuses. Réponds en fra
 - **Pousser sur `main`** ou fusionner une PR. Tout passe par une branche et une PR, que Sutsikii relit et fusionne.
 - **Inventer une info du jeu.** Une donnée sans source ne rentre pas dans le guide. Si elle est douteuse, marque-la `verifier` et demande.
 - **Enlever les crédits** à Treehouse Games (pied de page, `README.md`, légendes) : ils font partie de leur accord.
+- **Changer ou enlever la licence** (`LICENSE`) sans l'accord de Sutsikii. Le projet n'est pas open source : n'ajoute pas de code copié d'un autre projet sans vérifier que sa licence le permet, et dis-le dans la PR.
 - **Renommer une clé `nera-…`** ou l'`id` d'une étape : ils contiennent la progression enregistrée chez les joueurs.
 - **Changer l'`id` d'une fiche, ou le nom français d'une ressource, sans prévenir** : ils font l'adresse de la page, donc les liens déjà partagés casseraient.
 - **Modifier à la main `src/data/generated/`**, fabriqué par des scripts qui ne sont pas dans ce repo.
