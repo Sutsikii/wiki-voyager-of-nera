@@ -1195,3 +1195,18 @@ input[type="range"]::-moz-range-thumb {
   bottom: 14px;
   color: var(--ink);
 }
+
+/* Bouton d'une fiche vers la carte interactive */
+.vers-carte {
+  margin: 16px 0 0;
+}
+.vers-carte .gros {
+  white-space: normal;
+  line-height: 1.2;
+  padding: 8px 18px 8px 10px;
+}
+.vers-carte .ico {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}

@@ -5,6 +5,7 @@ import { FicheCourte } from "../components/FicheCourte";
 import { Page } from "../components/Page";
 import { PageSuivante } from "../components/PageSuivante";
 import { Source } from "../components/Source";
+import { VersCarte } from "../components/VersCarte";
 import { creatures } from "../data/creatures";
 
 const ADVERSAIRES = ["feu-follet-fracture-instable", "cogneur-fracture-instable", "behemoth-fracture"];
@@ -74,6 +75,7 @@ export function Combat() {
         <p className="petit">
           Termine les trois pour réveiller l'Esprit ancestral du biome. <Source date="2025-11-03" />
         </p>
+        <VersCarte lieu={{ texte: "Voir les grandes épreuves sur la carte", categories: ["epreuve"] }} />
       </Bloc>
 
       <Bloc id="corruption" titre="La corruption" genre="alerte">

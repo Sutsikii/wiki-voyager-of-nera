@@ -1,3 +1,4 @@
+import type { Lieu } from "../data/lieux";
 import { creerMagasin } from "./magasin";
 
 /*
@@ -49,6 +50,8 @@ export const triDesPlats = creerMagasin<"sante" | "endurance" | "oxygene">("sant
 export const rayonsOuverts = creerMagasin<Record<string, boolean>>({});
 /** Page d'où vient le joueur quand il signale une erreur. */
 export const pageASignaler = creerMagasin("");
+/** Ce que la carte interactive doit montrer en s'ouvrant, quand on vient d'une fiche. */
+export const viseeDeLaCarte = creerMagasin<Lieu | null>(null);
 /** Fenêtre ouverte par-dessus la page. */
 export const fenetreOuverte = creerMagasin<"recherche" | "liste" | "menu" | null>(null);
 /** Photo affichée en grand. */

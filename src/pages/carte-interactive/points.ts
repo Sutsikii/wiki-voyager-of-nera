@@ -1,4 +1,5 @@
 import carte from "../../data/generated/points.json";
+import type { Lieu } from "../../data/lieux";
 import type { PointCarte } from "../../data/types";
 import { creerMagasin } from "../../lib/magasin";
 import { lireStockage } from "../../lib/stockage";
@@ -26,6 +27,12 @@ export function pointsAffichables(miens: PointCarte[]): PointAffiche[] {
     ...pointsDuJeu.map((p, i) => ({ ...p, id: `o${i}`, moi: false })),
     ...miens.map((p, i) => ({ ...p, id: `m${i}`, moi: true })),
   ];
+}
+
+/** Le point sur lequel une fiche demande d'ouvrir la carte. */
+export function pointVise(lieu: Lieu | null): PointAffiche | undefined {
+  if (!lieu?.point) return undefined;
+  return pointsAffichables([]).find((p) => p.t === lieu.point && lieu.categories.includes(p.c));
 }
 
 // ----- Ce que le joueur a coché -----

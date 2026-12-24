@@ -6,6 +6,7 @@ import { useMagasin } from "../../lib/magasin";
 import { carnet, etapesFaites, maListe, niveauDuJoueur } from "../../lib/magasins";
 import { NIVEAU_MAX } from "../../lib/niveaux";
 import { pluriel } from "../../lib/texte";
+import { cleDe, pointsCochables, pointsTrouves } from "../carte-interactive/points";
 
 interface Carte {
   lien: string;
@@ -30,6 +31,8 @@ function CarteReprise({ lien, icone, titre, texte, part }: Carte) {
 
 /** « Reprends où tu en étais » : la progression enregistrée du joueur. */
 export function Reprise() {
+  const [trouves] = useMagasin(pointsTrouves);
+  const nombreVus = pointsCochables.filter((point) => trouves.includes(cleDe(point))).length;
   const [faites] = useMagasin(etapesFaites);
   const [croisees] = useMagasin(carnet);
   const [liste] = useMagasin(maListe);
@@ -52,6 +55,17 @@ export function Reprise() {
         titre="Première heure"
         texte={`${nombreFaites} étape${pluriel(nombreFaites)} sur ${etapes.length}`}
         part={nombreFaites / etapes.length}
+      />
+      <CarteReprise
+        lien="#tresor"
+        icone="ile:tresor"
+        titre="Ta carte"
+        texte={
+          nombreVus
+            ? `${nombreVus} point${pluriel(nombreVus)} vu${pluriel(nombreVus)} sur ${pointsCochables.length}`
+            : "Coche ce que tu as vu"
+        }
+        part={nombreVus / pointsCochables.length}
       />
       <CarteReprise
         lien="#bestiaire"

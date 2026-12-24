@@ -8,7 +8,9 @@ import { Page } from "../components/Page";
 import { Pastille } from "../components/Pastille";
 import { Photo } from "../components/Photo";
 import { PuceObjet } from "../components/Puces";
+import { VersCarte } from "../components/VersCarte";
 import { creatures } from "../data/creatures";
+import { lieuxDesCreatures } from "../data/lieux";
 import type { Creature } from "../data/types";
 import { iconeCreature } from "../lib/catalogue";
 import { useMagasin } from "../lib/magasin";
@@ -44,6 +46,7 @@ function Butin({ creature }: { creature: Creature }) {
 
 export function FicheCreature({ creature }: { creature: Creature }) {
   const { id, nom, en, famille, rang, biomes, milieu, arrivee, alias, noteAnglais } = creature;
+  const lieu = lieuxDesCreatures[id];
   const rangNom = rang && NOMS_DES_RANGS[rang];
   // « Boss légendaire, légendaire » : on ne répète pas un rang déjà dans la famille.
   const ajouterRang = rangNom && !normaliser(famille).includes(normaliser(rangNom));
@@ -110,6 +113,7 @@ export function FicheCreature({ creature }: { creature: Creature }) {
           ) : (
             <p className="vide">Pas encore étudié. Si tu la croises, note ses attaques.</p>
           )}
+          {lieu && <VersCarte lieu={lieu} />}
         </Bloc>
         <Bloc id="k" titre="Notre conseil" genre="conseil">
           {creature.conseil ? (
