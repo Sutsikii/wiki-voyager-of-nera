@@ -24,7 +24,8 @@ Les personnes qui contribuent ne sont pas toutes développeuses. Réponds en fra
 3. Fais le plus petit changement qui répond à la demande. Ce que tu remarques à côté, signale-le, ne le corrige pas dans la même PR.
 4. Lance `npm run verifier`. Il faut que tout passe. Si tu as touché à la navigation, aux fenêtres, au style ou à la 3D, lance aussi `npm run test:e2e`.
 5. Si l'écran a changé, regarde le résultat avec `npm run dev`, en largeur ordinateur **et** téléphone (390 px).
-6. Ouvre la PR avec la compétence `ouvrir-une-pr`.
+6. Enregistre au nom de la personne qui a demandé le changement, pas à celui de Claude : `git commit --author="..."`. Les valeurs à copier sont dans la compétence `ouvrir-une-pr`.
+7. Ouvre la PR avec la compétence `ouvrir-une-pr`.
 
 ## Où ranger quoi
 
