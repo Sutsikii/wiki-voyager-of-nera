@@ -15,6 +15,14 @@ describe("fabrication", () => {
       [10, "Wood"],
     ]);
   });
+  it("compte des lots entiers", () => {
+    // Un lot donne 5 flèches, ou 5 clous pour 2 os.
+    expect(ingredientsPour("Stone Arrow", 6)).toEqual([
+      [2, "Stone"],
+      [2, "Wood"],
+    ]);
+    expect(totalARamasser([[6, "Bone Nails"]])).toEqual([["Deepling Bones", 4]]);
+  });
 });
 
 describe("texte", () => {
