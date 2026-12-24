@@ -49,3 +49,15 @@ jobs:
           name: traces-playwright
           path: test-results
           retention-days: 7
+
+  docker:
+    name: Image Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      # Construit et lance l'image, sans l'envoyer nulle part.
+      - run: docker compose up --build --detach --wait --wait-timeout 60
+      - run: curl --fail --silent --show-error http://localhost:8080/ | grep '<div id="racine">'
+      - if: failure()
+        run: docker compose logs

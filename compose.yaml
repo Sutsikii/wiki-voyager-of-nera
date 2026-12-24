@@ -1,0 +1,14 @@
+services:
+  site:
+    build: .
+    image: nunure
+    # 127.0.0.1 : le site n'est visible que depuis cet ordinateur, pas depuis le réseau.
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

@@ -52,6 +52,12 @@ three.js et les modèles ne sont téléchargés que par les pages qui s'en serve
 
 Du CSS simple, découpé par partie et numéroté dans l'ordre de chargement : à force égale, le dernier l'emporte. Les couleurs et les polices sont des variables dans `01-fondations.css`. `12-matieres.css` ajoute les textures de pierre par-dessus le reste.
 
+## Docker
+
+Le `Dockerfile` construit le site avec Node, puis ne garde que `dist/`, servi par nginx sans droits administrateur. `docker/nginx.conf` règle la compression et la durée pendant laquelle le navigateur garde les fichiers : un an pour `assets/`, dont les noms changent à chaque construction, une heure pour les images, et jamais sans revérifier pour la page elle-même.
+
+`compose.yaml` lance le tout sur `127.0.0.1`, donc sans l'ouvrir au réseau. Aucune image n'est publiée.
+
 ## Tests
 
 - `tests/unitaires/donnees.test.ts` : les liens entre fiches, les icônes, les photos, les doublons.

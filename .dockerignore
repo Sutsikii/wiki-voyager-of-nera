@@ -1,0 +1,22 @@
+# Tout ce qui ne sert pas à construire le site.
+.git
+.github
+.claude
+.vscode
+.idea
+.env*
+node_modules
+dist
+playwright-report
+test-results
+tests
+docs
+docker
+!docker/nginx.conf
+logo
+*.md
+*.local
+*.tsbuildinfo
+Dockerfile
+.dockerignore
+compose.yaml
