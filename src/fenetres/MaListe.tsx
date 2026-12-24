@@ -1,6 +1,6 @@
 import { IconeObjet } from "../components/Icone";
 import { lienVers, nomDe, recetteDe } from "../lib/catalogue";
-import { ingredientsPour, totalARamasser } from "../lib/fabrication";
+import { totalARamasser } from "../lib/fabrication";
 import { image } from "../lib/images";
 import { useMagasin } from "../lib/magasin";
 import { fenetreOuverte, maListe, ressourcesCochees } from "../lib/magasins";
@@ -77,9 +77,7 @@ function Contenu() {
           </li>
         ))}
       </ul>
-      <ARamasser
-        ressources={totalARamasser(voulus.flatMap(([en, quantite]) => ingredientsPour(en, quantite)))}
-      />
+      <ARamasser ressources={totalARamasser(voulus.map(([en, quantite]) => [quantite, en]))} />
       <button className="gros pale" id="vider" onClick={vider}>
         Vider la liste
       </button>
