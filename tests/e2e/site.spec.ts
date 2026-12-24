@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type Request } from "@playwright/test";
 
 test.beforeEach(({ page }) => {
   page.on("pageerror", (erreur) => {
@@ -100,6 +100,10 @@ test("tout se charge depuis un sous-dossier, sans rien demander à un autre site
   baseURL,
 }) => {
   const soucis: string[] = [];
+  const enCours = new Set<Request>();
+  page.on("request", (requete) => enCours.add(requete));
+  page.on("requestfinished", (requete) => enCours.delete(requete));
+  page.on("requestfailed", (requete) => enCours.delete(requete));
   page.on("response", (reponse) => {
     if (reponse.status() >= 400) soucis.push(`${reponse.status()} : ${reponse.url()}`);
   });
@@ -118,7 +122,9 @@ test("tout se charge depuis un sous-dossier, sans rien demander à un autre site
   for (const adresse of ["crafts", "tresor", "patchs", "biomes", "creature-rua", "glitch-torpille"]) {
     await page.evaluate((a) => (location.hash = a), adresse);
     await expect(page.locator("#corps h1")).toBeVisible();
-    await page.waitForLoadState("networkidle");
+    // « networkidle » ne vaut que pour un chargement complet, pas pour un changement après le #.
+    await expect.poll(() => enCours.size).toBe(0);
   }
+  await page.unrouteAll({ behavior: "wait" });
   expect(soucis).toEqual([]);
 });
