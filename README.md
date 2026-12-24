@@ -6,32 +6,55 @@ Site de fans, indépendant de Treehouse Games et de Fireshine Games.
 
 ## Lancer le site
 
-Il n'y a rien à installer ni à compiler. Ouvre `index.html` dans un navigateur, ou lance un petit serveur local :
+Il faut [Node.js](https://nodejs.org) 22 ou plus récent.
 
 ```
-python -m http.server 8000
+npm install
+npm run dev
 ```
 
-puis va sur http://localhost:8000. Il faut une connexion : three.js et les polices sont chargés depuis Internet.
+Puis ouvre l'adresse affichée, en général http://localhost:5173. La page se met à jour toute seule à chaque fichier enregistré. Ouvrir `index.html` d'un double-clic ne marche pas.
+
+| Commande           | Ce qu'elle fait                                            |
+| ------------------ | ---------------------------------------------------------- |
+| `npm run dev`      | Lance le site pour travailler dessus                       |
+| `npm run verifier` | Vérifie tout : mise en forme, erreurs, tests, construction |
+| `npm run format`   | Remet les fichiers en forme                                |
+| `npm run test:e2e` | Teste le site dans Chrome                                  |
+| `npm run build`    | Construit la version à mettre en ligne, dans `dist/`       |
+| `npm run preview`  | Affiche cette version sur ton ordinateur                   |
 
 ## Où trouver quoi
 
-| Fichier | Contenu |
-|---|---|
-| `index.html` | La page, une seule pour tout le site |
-| `style.css` | Tout le style |
-| `site.js` | Les pages, la recherche, la liste de courses, les filtres |
-| `donnees.js` | Recettes, ressources, plats, créatures, astuces, glitchs, comparaisons |
-| `patchs.js` | Les patch notes |
-| `carte.js` et `eau.js` | La mer et les îles de l'accueil |
-| `tresor.js` | Les points de la carte interactive |
-| `glitch3d.js` | Les scènes 3D des glitchs |
-| `nunure3d.js` | Les modèles 3D légers de ces scènes |
-| `planches.js` | Où se trouve chaque icône dans les planches de `img/t` |
-| `img/` | Les images |
-| `logo/` | Le logo en SVG et en PNG |
+| Dossier           | Contenu                                                              |
+| ----------------- | -------------------------------------------------------------------- |
+| `src/data/`       | **Le contenu** : recettes, ressources, plats, créatures, patch notes |
+| `src/pages/`      | Une page du guide par fichier, avec ses textes                       |
+| `src/components/` | Les morceaux partagés entre les pages                                |
+| `src/fenetres/`   | La recherche, « Ma liste », le menu, les photos en grand             |
+| `src/layout/`     | Ce qui entoure les pages : barre, menu, pied de page                 |
+| `src/navigation/` | Les adresses et la page que chacune ouvre                            |
+| `src/lib/`        | Les calculs et la mémoire du site, sans affichage                    |
+| `src/scenes/`     | La 3D : carte de l'accueil, glitchs, modèles à faire tourner         |
+| `src/styles/`     | Le style                                                             |
+| `public/img/`     | Les images                                                           |
+| `tests/`          | Les tests                                                            |
+| `logo/`           | Le logo en SVG et en PNG, pour s'en servir ailleurs que sur le site  |
 
-Pour corriger une recette ou une astuce, tout se passe dans `donnees.js`. `eau.js`, `nunure3d.js`, `planches.js` et `tresor.js` ont été fabriqués par des scripts : mieux vaut ne pas les modifier à la main.
+## Participer
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) : proposer un changement, pas à pas, même sans être développeur
+- [docs/contenu.md](docs/contenu.md) : corriger ou ajouter une recette, une créature, une photo...
+- [docs/architecture.md](docs/architecture.md) : comment le site est construit, et pourquoi
+- [CLAUDE.md](CLAUDE.md) : les règles que Claude suit dans ce projet
+
+## Avant la mise en ligne
+
+Le site n'est pas encore en ligne. Il reste à :
+
+- le montrer à Treehouse Games ;
+- remplir l'adresse de contact dans `src/data/contact.ts` ;
+- vérifier la fluidité de la 3D sur plusieurs PC.
 
 ## Crédits
 

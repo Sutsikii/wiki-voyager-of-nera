@@ -1,0 +1,70 @@
+/* Rayons des crafts */
+.rayon {
+  margin: 0 0 26px;
+}
+.rayon summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 48px;
+  margin-bottom: 10px;
+}
+.rayon summary::-webkit-details-marker {
+  display: none;
+}
+.rayon summary h2 {
+  font-size: 26px;
+  margin: 0;
+}
+.rayon summary b {
+  font: 700 16px var(--ed);
+  color: var(--gris);
+}
+.rayon summary::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin: 0 8px 0 auto;
+  border: solid var(--lagon);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+.rayon[open] summary::after {
+  transform: rotate(-135deg);
+}
+.rayon summary:focus-visible {
+  outline: 3px solid var(--lagon);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+@media (max-width: 640px) {
+  .rayon {
+    margin: 0 0 10px;
+  }
+  .rayon summary {
+    background: var(--pierre);
+    border-radius: 6px;
+    padding: 4px 16px;
+    min-height: 58px;
+    box-shadow: 0 4px 0 var(--ombre);
+  }
+  .rayon summary h2 {
+    font-size: 22px;
+  }
+  #ct {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -16px 18px;
+    padding: 0 16px 6px;
+    scrollbar-width: none;
+  }
+  #ct::-webkit-scrollbar {
+    display: none;
+  }
+  #ct button {
+    flex: none;
+  }
+}

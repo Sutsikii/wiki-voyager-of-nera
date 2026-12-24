@@ -1,0 +1,343 @@
+@media (max-width: 820px) {
+  .atlas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atlas .plan {
+    order: -1;
+  }
+  .calques > div:first-of-type {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 4px;
+  }
+  .mer {
+    height: 340px;
+    min-height: 0;
+  }
+  .nom-biome {
+    font-size: 17px;
+  }
+  .fiche-point {
+    flex-wrap: wrap;
+  }
+  .aider,
+  .deux {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aider aside {
+    position: static;
+  }
+  .patch summary {
+    grid-template-columns: minmax(0, 1fr) 30px;
+    gap: 4px 10px;
+    padding: 14px 16px;
+  }
+  .patch summary > * {
+    grid-column: 1;
+  }
+  .patch summary::after {
+    grid-column: 2;
+    grid-row: 1/4;
+  }
+  .patch > div {
+    padding: 4px 16px 18px;
+  }
+  #rubriques > div:nth-child(5) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .glitch {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 16px;
+  }
+  .fiche {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gauche {
+    position: static;
+  }
+  .duo,
+  .etapes,
+  .biome {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .geante {
+    justify-self: center;
+    max-width: 250px !important;
+  }
+  .outils {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .repas {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    padding: 14px;
+    gap: 10px;
+    top: 76px;
+  }
+  .somme {
+    grid-column: 1/-1;
+  }
+  .repas .ico {
+    width: 60px;
+    height: 60px;
+  }
+  .assiette {
+    min-height: 96px;
+    font-size: 16px;
+    padding: 6px 6px 10px;
+  }
+  .somme i {
+    height: 26px;
+    font-size: 15px;
+  }
+  .somme {
+    gap: 6px;
+  }
+}
+@media (max-width: 640px) {
+  body {
+    padding-bottom: 70px;
+  }
+  #bas {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 25;
+    height: 70px;
+    background: var(--nuit);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px;
+  }
+  #bas > * {
+    border: 0;
+    background: none;
+    color: #fff;
+    font: 700 15px var(--ed);
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+    text-decoration: none;
+    position: relative;
+    padding: 0;
+  }
+  #bas [aria-current] {
+    background: #2c434d;
+    color: var(--soleil);
+  }
+  #bas button:nth-child(3) {
+    background: var(--soleil);
+    color: var(--encre);
+  }
+  #bas .n-liste {
+    position: absolute;
+    top: 2px;
+    right: 8px;
+  }
+  .b-liste,
+  .cherche kbd {
+    display: none;
+  }
+  #barre {
+    padding: 0 12px;
+    gap: 10px;
+    height: 62px;
+  }
+  .logo {
+    font-size: 0;
+    gap: 0;
+  }
+  .cherche {
+    margin: 0;
+  }
+  .bande .ico.grande {
+    position: absolute;
+    right: 12px;
+    bottom: -34px;
+    width: 124px;
+    height: 124px;
+    margin: 0;
+  }
+  .bande .in {
+    min-height: 140px;
+    position: relative;
+  }
+  .bande:has(.grande) p,
+  .bande:has(.grande) .avance {
+    padding-right: 112px;
+  }
+  .bande:has(.grande) .avance p {
+    padding: 0;
+  }
+  .bande p {
+    font-size: 17px;
+  }
+  .grille,
+  .grille.ress,
+  .grille.plats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .grille.crafts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cbete .ico,
+  .ptit {
+    width: 112px;
+    height: 112px;
+  }
+  .page > .photo img {
+    aspect-ratio: 16/10;
+  }
+  h2 {
+    font-size: 27px;
+  }
+  .carte-b {
+    grid-template-columns: 42px 50px minmax(0, 1fr);
+    padding: 12px;
+  }
+  .carte-b .ico {
+    width: 50px;
+    height: 50px;
+  }
+  .barres > div {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+  .fosse {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .plongeur {
+    right: 14px;
+    width: 26px;
+    height: 26px;
+  }
+  .choix button {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 10px 14px;
+  }
+  .couteaux li {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+  .couteaux b {
+    padding: 12px;
+    font-size: 17px;
+  }
+  .labo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .quantite .gros {
+    margin-left: 0;
+  }
+  .trio {
+    gap: 10px;
+  }
+  .tuile {
+    padding: 10px 4px;
+    font-size: 15px;
+  }
+  .tuile .ico {
+    width: 62px;
+    height: 62px;
+  }
+  .paliers {
+    gap: 5px;
+  }
+  #rubriques .ico {
+    width: 54px;
+    height: 54px;
+  }
+  #rubriques a {
+    font-size: 17px;
+    padding: 8px 10px 8px 4px;
+  }
+  #rubriques {
+    gap: 14px;
+  }
+  .src {
+    white-space: normal;
+  }
+  #heure {
+    right: 16px;
+    bottom: 16px;
+  }
+  #heure button {
+    padding: 0 10px;
+    font-size: 15px;
+  }
+  .bloc.alerte,
+  .bloc.futur,
+  .bloc.conseil {
+    padding: 20px;
+  }
+  .voisins a {
+    font-size: 16px;
+    padding: 4px 10px;
+  }
+  .voisins .ico {
+    width: 40px;
+    height: 40px;
+  }
+  .infos > div {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 380px) {
+  #heure button {
+    padding: 0 7px;
+    font-size: 14px;
+  }
+  #heure {
+    right: 10px;
+  }
+  .haut #perles {
+    left: 10px;
+    padding: 9px 7px;
+  }
+}
+
+.point.vu {
+  opacity: 0.55;
+}
+.point.vu::before {
+  filter: saturate(0.3);
+}
+.point.vu::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2fbf71;
+  border: 3px solid #fff;
+}
+.vue3d.fixe canvas {
+  cursor: default;
+}
+.mer {
+  background: #131c38;
+}
+.mer svg image {
+  image-rendering: auto;
+}
+.points [hidden] {
+  display: none;
+}
+.mer.place .point {
+  pointer-events: none;
+}
+.nom-biome {
+  white-space: nowrap;
+}

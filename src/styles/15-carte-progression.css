@@ -1,0 +1,91 @@
+/* Carte interactive : progression et marquage */
+.explo {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) auto auto;
+  gap: 14px 18px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.explo .jauge {
+  height: 16px;
+  margin: 0;
+}
+.explo .avance p {
+  margin: 6px 0 0;
+}
+.explo .gros {
+  justify-content: center;
+}
+.montre {
+  display: flex;
+}
+.montre button {
+  border: 0;
+  min-height: 46px;
+  padding: 0 14px;
+  background: #2c434d;
+  color: var(--ink);
+  font: 700 16px var(--ed);
+}
+.montre button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.montre button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.montre button[aria-pressed="true"] {
+  background: var(--lagon);
+  color: var(--encre);
+}
+.montre button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+#cocher[aria-pressed="true"],
+.fiche-point [data-vu][aria-pressed="true"] {
+  background: #2fbf71;
+  color: var(--encre);
+}
+.mer.coche {
+  box-shadow: 0 0 0 3px #2fbf71;
+}
+.mer.coche .point {
+  cursor: pointer;
+}
+.plan .onglets small {
+  display: block;
+  font: 700 13px var(--ed);
+  opacity: 0.75;
+}
+.point.vu {
+  opacity: 0.75;
+}
+.point.vu::after {
+  content: "";
+  left: 6px;
+  top: -66px;
+  width: 24px;
+  height: 24px;
+  border: 3px solid #fff;
+  background: #1f9d5a
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l5 5L19 7'/%3E%3C/svg%3E")
+    center/16px no-repeat;
+}
+@media (max-width: 1180px) {
+  .explo {
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
+  .explo .avance {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 640px) {
+  .explo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .montre button {
+    flex: 1;
+    padding: 0 6px;
+  }
+}

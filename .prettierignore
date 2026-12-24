@@ -1,0 +1,14 @@
+dist
+package-lock.json
+playwright-report
+test-results
+public
+logo
+
+# Tableaux de données : une fiche par ligne, pour que chaque correction se lise d'un coup d'œil dans une PR.
+src/data/recettes.ts
+src/data/ressources.ts
+src/data/plats.ts
+src/data/creatures.ts
+src/data/astuces.ts
+src/data/generated
