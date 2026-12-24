@@ -19,6 +19,7 @@ import { Esprits } from "../pages/Esprits";
 import { FicheCraft } from "../pages/FicheCraft";
 import { FicheCreature } from "../pages/FicheCreature";
 import { FicheRessource } from "../pages/FicheRessource";
+import { Niveau } from "../pages/Niveau";
 import { Patchs } from "../pages/Patchs";
 import { Plongee } from "../pages/Plongee";
 import { PremiereHeure } from "../pages/PremiereHeure";
@@ -36,6 +37,7 @@ export interface Route {
 /** Les pages du menu : leur adresse et leur nom sont dans data/rubriques.ts. */
 const pagesDuMenu: Record<string, ComponentType> = {
   debuter: PremiereHeure,
+  niveau: Niveau,
   base: Base,
   bateaux: Bateaux,
   crafts: Crafts,

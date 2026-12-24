@@ -1,6 +1,5 @@
+import { CarteCraft } from "../components/CarteCraft";
 import { Filtres } from "../components/Choix";
-import { IconeObjet } from "../components/Icone";
-import { NomAnglais } from "../components/NomAnglais";
 import { Page } from "../components/Page";
 import { Pastille } from "../components/Pastille";
 import { recettes } from "../data/recettes";
@@ -8,33 +7,9 @@ import { stations } from "../data/stations";
 import type { Recette } from "../data/types";
 import { useMagasin } from "../lib/magasin";
 import { AUCUN_FILTRE, filtresCrafts, rayonsOuverts } from "../lib/magasins";
+import { rayons } from "../lib/rayons";
 import { normaliser, pluriel } from "../lib/texte";
 
-const ORDRE_DES_RAYONS = [
-  "Outils",
-  "Armes",
-  "Boucliers",
-  "Flèches",
-  "Armure",
-  "Accessoires",
-  "Voyage",
-  "Soins",
-  "Potions",
-  "Matériaux",
-  "Graines",
-  "Reflets",
-  "Esprits",
-  "Stations",
-  "Bateau",
-  "Rangement et utile",
-  "Murs, sols et toits",
-  "Meubles",
-  "Lumières",
-  "Décoration",
-];
-const RAYONS = [...new Set(recettes.map((r) => r.type))].sort(
-  (a, b) => ORDRE_DES_RAYONS.indexOf(a) - ORDRE_DES_RAYONS.indexOf(b),
-);
 const STATIONS = [...new Set(recettes.map((r) => r.station))];
 
 /** Sur téléphone, les rayons arrivent repliés. */
@@ -48,19 +23,6 @@ function filtrer({ t, s, n, q }: typeof AUCUN_FILTRE): Recette[] {
       (!s || r.station === s) &&
       (r.niveau ?? 0) <= n &&
       (!cherche || normaliser([r.fr, r.en, r.ancienNom, r.effet].join(" ")).includes(cherche)),
-  );
-}
-
-function CarteCraft({ recette }: { recette: Recette }) {
-  return (
-    <a className="ccraft" href={`#craft-${recette.id}`}>
-      <IconeObjet en={recette.en} />
-      <span>
-        <b>{recette.fr || recette.en}</b>
-        <NomAnglais objet={recette} />
-      </span>
-      <small>{recette.niveau ? `niv. ${recette.niveau}` : ""}</small>
-    </a>
   );
 }
 
@@ -143,7 +105,7 @@ export function Crafts() {
       </div>
       <Filtres
         id="ct"
-        options={["", ...RAYONS].map((valeur) => ({ valeur, nom: valeur || "Tout" }))}
+        options={["", ...rayons].map((valeur) => ({ valeur, nom: valeur || "Tout" }))}
         choisi={filtres.t}
         surChoix={(t) => modifier({ t })}
       />
@@ -151,7 +113,7 @@ export function Crafts() {
         {trouvees.length} recette{pluriel(trouvees.length)}
       </p>
       <div id="liste">
-        {RAYONS.map((nom) => {
+        {rayons.map((nom) => {
           const crafts = trouvees.filter((r) => r.type === nom);
           // Un nouveau filtre rouvre les rayons fermés à la main.
           const cle = `${nom}|${filtres.t}|${filtres.s}|${filtre}`;

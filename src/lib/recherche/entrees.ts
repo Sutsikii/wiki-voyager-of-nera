@@ -30,6 +30,12 @@ const TEXTE_DE_LA_CARTE = enTexte(
   ...LIEUX_NOMMES,
 );
 
+/** Ce qu'on peut aussi taper pour trouver une page. */
+const TEXTE_DES_PAGES: Record<string, string> = {
+  tresor: TEXTE_DE_LA_CARTE,
+  niveau: "xp level débloquer débloque progression arbre du savoir équipement",
+};
+
 /** Tout ce qui a une adresse, plus quelques lieux qu'on cherche par leur nom. */
 export const entrees: Entree[] = [
   ...rubriques.map(({ id, nom }) => ({
@@ -37,7 +43,7 @@ export const entrees: Entree[] = [
     genre: "Page",
     lien: `#${id}`,
     icone: `ile:${id}`,
-    texte: id === "tresor" ? TEXTE_DE_LA_CARTE : "",
+    texte: TEXTE_DES_PAGES[id] ?? "",
   })),
   ...patchs
     .filter((patch) => patch.genre === "grosse")

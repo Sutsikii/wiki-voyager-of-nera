@@ -134,7 +134,7 @@ export function PremiereHeure() {
         </ul>
         <p className="petit">Touches par défaut. En AZERTY, jette un oeil aux options du jeu.</p>
       </Bloc>
-      <PageSuivante id="base" />
+      <PageSuivante id="niveau" />
     </Page>
   );
 }

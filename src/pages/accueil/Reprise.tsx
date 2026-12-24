@@ -3,7 +3,8 @@ import { Jauge } from "../../components/Jauge";
 import { creatures } from "../../data/creatures";
 import { etapes } from "../../data/premiereHeure";
 import { useMagasin } from "../../lib/magasin";
-import { carnet, etapesFaites, maListe } from "../../lib/magasins";
+import { carnet, etapesFaites, maListe, niveauDuJoueur } from "../../lib/magasins";
+import { NIVEAU_MAX } from "../../lib/niveaux";
 import { pluriel } from "../../lib/texte";
 
 interface Carte {
@@ -32,11 +33,19 @@ export function Reprise() {
   const [faites] = useMagasin(etapesFaites);
   const [croisees] = useMagasin(carnet);
   const [liste] = useMagasin(maListe);
+  const [niveau] = useMagasin(niveauDuJoueur);
   const nombreFaites = etapes.filter(({ id }) => faites[id]).length;
   const nombreCroisees = creatures.filter(({ id }) => croisees[id]).length;
   const nombreListe = Object.keys(liste).length;
   return (
     <div className="trois" id="resume">
+      <CarteReprise
+        lien="#niveau"
+        icone="ile:niveau"
+        titre="Ton niveau"
+        texte={niveau ? `Niveau ${niveau} sur ${NIVEAU_MAX}` : "Vois ce que tu débloques"}
+        part={niveau / NIVEAU_MAX}
+      />
       <CarteReprise
         lien="#debuter"
         icone="ile:debuter"
