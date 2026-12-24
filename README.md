@@ -1,6 +1,6 @@
 # Nunure
 
-Le guide français de Voyagers of Nera qui a tout avalé : crafts, ressources, cuisine, bestiaire, carte des points d'intérêt, comparaisons d'objets, astuces et glitchs rejoués en 3D.
+Le guide français de Voyagers of Nera qui a tout avalé : crafts, ressources, cuisine, bestiaire, carte interactive où cocher ce qu'on a déjà vu, comparaisons d'objets, astuces et glitchs rejoués en 3D.
 
 Site de fans, indépendant de Treehouse Games et de Fireshine Games.
 
@@ -24,7 +24,7 @@ puis va sur http://localhost:8000. Il faut une connexion : three.js et les polic
 | `donnees.js` | Recettes, ressources, plats, créatures, astuces, glitchs, comparaisons |
 | `patchs.js` | Les patch notes |
 | `carte.js` et `eau.js` | La mer et les îles de l'accueil |
-| `tresor.js` | Les points d'intérêt de la carte du jeu |
+| `tresor.js` | Les points de la carte interactive |
 | `glitch3d.js` | Les scènes 3D des glitchs |
 | `nunure3d.js` | Les modèles 3D légers de ces scènes |
 | `planches.js` | Où se trouve chaque icône dans les planches de `img/t` |
