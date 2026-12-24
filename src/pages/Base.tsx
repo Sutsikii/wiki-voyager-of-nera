@@ -7,6 +7,7 @@ import { Modele } from "../components/Modele";
 import { Page } from "../components/Page";
 import { PageSuivante } from "../components/PageSuivante";
 import { Source } from "../components/Source";
+import { VersCarte } from "../components/VersCarte";
 import { base } from "../data/base";
 import { variables } from "../lib/style";
 import { majuscule } from "../lib/texte";
@@ -143,6 +144,7 @@ export function Base() {
           pluie arrose tout toute seule.
         </p>
         <Source date="2026-03-30" />
+        <VersCarte lieu={{ texte: "Voir l'eau douce sur la carte", categories: ["eau"] }} />
       </Bloc>
       <PageSuivante id="bateaux" />
     </Page>

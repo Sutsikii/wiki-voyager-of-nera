@@ -3,6 +3,7 @@ import { Page } from "../components/Page";
 import { PageSuivante } from "../components/PageSuivante";
 import { Photo } from "../components/Photo";
 import { PuceCreature, PuceObjet } from "../components/Puces";
+import { VersCarte } from "../components/VersCarte";
 import { creatures } from "../data/creatures";
 import { photos } from "../data/photos";
 import { ressources } from "../data/ressources";
@@ -91,6 +92,13 @@ function FicheBiome({ biome, nom, image, texte, couleur, esprit }: Fiche) {
             </div>
           </>
         )}
+        <VersCarte
+          lieu={
+            biome === "Abysses"
+              ? { texte: "Voir les passages sur la carte", categories: ["danger"], debut: "Les Abysses" }
+              : { texte: "Explorer sur la carte", categories: ["zone", "epreuve", "autel"], biome: image }
+          }
+        />
       </div>
     </section>
   );

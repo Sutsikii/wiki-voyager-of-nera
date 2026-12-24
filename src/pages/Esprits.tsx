@@ -7,6 +7,7 @@ import { Modele } from "../components/Modele";
 import { Page } from "../components/Page";
 import { PageSuivante } from "../components/PageSuivante";
 import { Source } from "../components/Source";
+import { VersCarte } from "../components/VersCarte";
 import { esprits } from "../data/esprits";
 import { variables } from "../lib/style";
 import { majuscule } from "../lib/texte";
@@ -75,10 +76,17 @@ export function Esprits() {
           capacité ou une recette.
         </p>
         <Source date="2025-12-15" />
+        <VersCarte lieu={{ texte: "Voir les esprits à sauver sur la carte", categories: ["esprit"] }} />
       </Bloc>
 
       <Bloc id="progres" titre="Faire grandir ton compagnon">
         <Faits liste={esprits.progression} />
+        <VersCarte
+          lieu={{
+            texte: "Voir les autels et les épreuves primordiales",
+            categories: ["autel", "primordial"],
+          }}
+        />
       </Bloc>
 
       <Bloc id="prevu" titre="Prévu pour la version 1.0" genre="futur">

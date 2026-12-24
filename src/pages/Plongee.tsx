@@ -6,6 +6,7 @@ import { IconeObjet } from "../components/Icone";
 import { Page } from "../components/Page";
 import { PageSuivante } from "../components/PageSuivante";
 import { Source } from "../components/Source";
+import { VersCarte } from "../components/VersCarte";
 import { creatures } from "../data/creatures";
 import { plongee } from "../data/plongee";
 import { variables } from "../lib/style";
@@ -137,6 +138,9 @@ export function Plongee() {
               date: "2026-06-25",
             },
           ]}
+        />
+        <VersCarte
+          lieu={{ texte: "Voir les ruines englouties et les portes à code", categories: ["noyee", "porte"] }}
         />
       </Bloc>
 

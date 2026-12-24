@@ -5,8 +5,12 @@ import { variables } from "../../lib/style";
 import { VueCarte } from "../../scenes/atlas/VueCarte";
 import { biomes, categorieDe, HAUTEUR, LARGEUR, type PointAffiche } from "./points";
 
+/** Assez près pour lire l'île, assez loin pour la situer. */
+const ETENDUE_AUTOUR_D_UN_POINT = 420;
+
 export interface CommandesDuPlan {
   allerAuBiome(id: string | null): void;
+  allerAuPoint(point: { x: number; y: number }): void;
   prendreLeFocus(): void;
   montrer(options: ScrollIntoViewOptions): void;
 }
@@ -59,6 +63,7 @@ export function Plan(props: Props) {
       if (biome) vue.current?.allerA(biome.x, biome.y, biome.largeur);
       else vue.current?.toutMontrer();
     },
+    allerAuPoint: ({ x, y }) => vue.current?.allerA(x, y, ETENDUE_AUTOUR_D_UN_POINT),
     prendreLeFocus: () => mer.current?.focus({ preventScroll: true }),
     montrer: (options) => mer.current?.scrollIntoView(options),
   }));
@@ -71,6 +76,7 @@ export function Plan(props: Props) {
   return (
     <div
       ref={mer}
+      id="plan-carte"
       className={["mer", placement && "place", marquage && "coche"].filter(Boolean).join(" ")}
       tabIndex={0}
       role="application"

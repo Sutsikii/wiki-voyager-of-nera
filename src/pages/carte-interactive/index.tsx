@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Bloc } from "../../components/Bloc";
 import { BoutonsDeChoix } from "../../components/Choix";
 import { Progression } from "../../components/Jauge";
@@ -6,6 +6,7 @@ import { Page } from "../../components/Page";
 import { PageSuivante } from "../../components/PageSuivante";
 import type { PointCarte } from "../../data/types";
 import { useMagasin } from "../../lib/magasin";
+import { viseeDeLaCarte } from "../../lib/magasins";
 import { defilementDoux } from "../../lib/preferences";
 import { copier } from "../../lib/pressePapiers";
 import { pluriel } from "../../lib/texte";
@@ -25,6 +26,7 @@ import {
   pointsAffichables,
   pointsCochables,
   pointsTrouves,
+  pointVise,
   type FiltreCarte,
   type PointAffiche,
 } from "./points";
@@ -39,12 +41,24 @@ const FILTRES: { valeur: FiltreCarte; nom: string }[] = [
 const BOUTONS_BIOMES: { id: string | null; nom: string }[] = [{ id: null, nom: "Tout Nera" }, ...biomes];
 
 export function CarteInteractive() {
-  const [calques, setCalques] = useMagasin(calquesAffiches);
+  const [calquesDuJoueur, setCalquesDuJoueur] = useMagasin(calquesAffiches);
   const [trouves, setTrouves] = useMagasin(pointsTrouves);
-  const [filtre, setFiltre] = useMagasin(filtreCarte);
+  const [filtreDuJoueur, setFiltreDuJoueur] = useMagasin(filtreCarte);
   const [miens, setMiens] = useMagasin(mesPoints);
 
-  const [choisi, setChoisi] = useState<string | null>(null);
+  /** Venu d'une fiche : on ne montre que ce qu'elle demande, sans toucher aux choix enregistrés. */
+  const [demande] = useState(viseeDeLaCarte.lire);
+  const [visee, setVisee] = useState(() => demande && { ...demande, filtre: "" as FiltreCarte });
+  const calques = visee?.categories ?? calquesDuJoueur;
+  const filtre = visee?.filtre ?? filtreDuJoueur;
+  const setCalques = (affiches: string[]) => {
+    setCalquesDuJoueur(affiches);
+    setVisee(null);
+  };
+  const setFiltre = (valeur: FiltreCarte) =>
+    visee ? setVisee({ ...visee, filtre: valeur }) : setFiltreDuJoueur(valeur);
+
+  const [choisi, setChoisi] = useState<string | null>(() => pointVise(demande)?.id ?? null);
   const [marquage, setMarquage] = useState(false);
   const [placement, setPlacement] = useState(false);
   const [pose, setPose] = useState<{ x: number; y: number } | null>(null);
@@ -61,10 +75,19 @@ export function CarteInteractive() {
     if (importOuvert) zoneImport.current?.select();
   }, [importOuvert]);
 
+  useLayoutEffect(() => {
+    const point = pointVise(demande);
+    if (point) plan.current?.allerAuPoint(point);
+    else if (demande?.biome) plan.current?.allerAuBiome(demande.biome);
+    viseeDeLaCarte.ecrire(null);
+  }, [demande]);
+
   const cles = new Set(trouves);
   const estVu = (point: PointCarte & { moi?: boolean }) => estCochable(point) && cles.has(cleDe(point));
   const points = pointsAffichables(miens);
-  const dansLesCalques = points.filter((p) => calques.includes(p.c));
+  const dansLesCalques = points.filter(
+    (p) => calques.includes(p.c) && (!visee?.debut || p.t.startsWith(visee.debut)),
+  );
   const visibles = dansLesCalques.filter(
     (p) => !filtre || (filtre === "vus" ? estVu(p) : estCochable(p) && !estVu(p)),
   );

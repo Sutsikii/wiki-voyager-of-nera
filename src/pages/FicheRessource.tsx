@@ -6,7 +6,9 @@ import { Modele } from "../components/Modele";
 import { Page } from "../components/Page";
 import { Pastille } from "../components/Pastille";
 import { PuceCreature, PuceObjet } from "../components/Puces";
+import { VersCarte } from "../components/VersCarte";
 import { creatures } from "../data/creatures";
+import { lieuxDesRessources } from "../data/lieux";
 import type { Biome, Plat, Ressource } from "../data/types";
 import { platDe, utilisationsDe } from "../lib/catalogue";
 import { origineDuNom } from "../lib/origineDuNom";
@@ -33,6 +35,7 @@ export function FicheRessource({ ressource }: { ressource: Ressource }) {
   const { en, fr, biomes, provenance, note } = ressource;
   const plat = platDe.get(en);
   const laisseePar = creatures.filter((c) => c.butin.some(([, nom]) => nom === en));
+  const lieu = lieuxDesRessources[en];
   const utilisations = utilisationsDe(en);
 
   return (
@@ -71,6 +74,7 @@ export function FicheRessource({ ressource }: { ressource: Ressource }) {
         <Bloc id="o" titre="Où la trouver">
           <p className="chapo">{provenance}.</p>
           {note && <p className="petit">{note}</p>}
+          {lieu && <VersCarte lieu={lieu} />}
         </Bloc>
         {laisseePar.length > 0 && (
           <Bloc id="p" titre="Laissée par">

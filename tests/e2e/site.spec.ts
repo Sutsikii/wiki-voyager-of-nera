@@ -73,6 +73,15 @@ test("un point coché sur la carte interactive le reste après un rechargement",
   await expect(page.locator(".mer button.point.vu")).toHaveCount(1);
 });
 
+test("une fiche ouvre la carte interactive sur le bon endroit", async ({ page }) => {
+  await page.goto("/#ressource-peau-robuste");
+  await page.getByRole("link", { name: "Voir l'Antre du sanglier sur la carte" }).click();
+  await expect(page.locator(".fiche-point h3")).toHaveText("Antre du sanglier");
+  await expect(page.locator("#plan-carte")).toBeInViewport();
+  const epingle = page.getByRole("button", { name: "Antre du sanglier", pressed: true });
+  await expect(epingle.locator(".ico")).toBeInViewport();
+});
+
 test("un point placé d'un clic sur la carte garde son nom", async ({ page }) => {
   await page.goto("/#tresor");
   await page.getByRole("button", { name: "Placer un point" }).click();

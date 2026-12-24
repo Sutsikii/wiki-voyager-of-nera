@@ -199,6 +199,24 @@ body:not(.carte) #wiki {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 18px;
 }
+#resume {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+#resume .reprise {
+  padding: 12px 14px 12px 10px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+#resume .ico {
+  width: 58px;
+  height: 58px;
+}
+#resume b {
+  font-size: 19px;
+  line-height: 1.15;
+  margin-bottom: 2px;
+}
 .reprise,
 .neuf,
 .fiche-b,
