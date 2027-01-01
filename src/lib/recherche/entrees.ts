@@ -120,6 +120,13 @@ export const entrees: Entree[] = [
     texte: astuce.texte,
   })),
   {
+    titre: "Coffres",
+    genre: "Page",
+    lien: "#coffres",
+    icone: "carte:coffre",
+    texte: "contenu butin loot commun rare magique golem ruine engloutie nourriture chest",
+  },
+  {
     titre: "Refuge des esprits",
     genre: "Ta base",
     lien: "#base",

@@ -10,6 +10,7 @@ import { lienVers } from "../../src/lib/catalogue";
 export const adresses = [
   ...rubriques.map(({ id }) => id),
   "comparer",
+  "coffres",
   ...familles.map(({ id }) => `comparer-${id}`),
   ...glitchs.map(({ id }) => `glitch-${id}`),
   ...creatures.map(({ id }) => `creature-${id}`),
