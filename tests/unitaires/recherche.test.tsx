@@ -17,6 +17,9 @@ describe("la recherche", () => {
     ["bouffe", "Cuisine"],
   ])("« %s » trouve « %s » en premier", (saisie, attendu) => expect(titres(saisie)[0]).toBe(attendu));
 
+  it.each(["inviter un ami", "serveur", "multijoueur"])("« %s » mène à la page à plusieurs", (saisie) =>
+    expect(titres(saisie).slice(0, 2)).toContain("Jouer à plusieurs"),
+  );
   it("trouve aussi les paragraphes des pages", () => {
     const [premier] = chercher("trois réflexes", toutes);
     expect(premier).toMatchObject({ lien: "#combat", bloc: "s-base" });
