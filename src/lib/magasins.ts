@@ -1,4 +1,5 @@
 import type { Lieu } from "../data/lieux";
+import type { Biome } from "../data/types";
 import { creerMagasin } from "./magasin";
 
 /*
@@ -44,6 +45,7 @@ export const brouillonSignalement = creerMagasin<Partial<Signalement>>({}, "nera
 
 export const filtresBestiaire = creerMagasin({ biome: "", milieu: "" });
 export const biomeDesRessources = creerMagasin("");
+export const biomeDesCoffres = creerMagasin<Biome>("Étreinte");
 export const groupeCompare = creerMagasin("");
 export const triDesPlats = creerMagasin<"sante" | "endurance" | "oxygene">("sante");
 /** Rayons de crafts que le joueur a ouverts ou fermés lui-même. */

@@ -53,7 +53,16 @@ test("un glitch se joue en 3D", async ({ page }) => {
 
 test("aucune page ne déborde en largeur", async ({ page }) => {
   await page.goto("/#base");
-  for (const adresse of ["crafts", "comparer", "tresor", "patchs", "signaler", "creature-rua", "cuisine"]) {
+  for (const adresse of [
+    "crafts",
+    "comparer",
+    "coffres",
+    "tresor",
+    "patchs",
+    "signaler",
+    "creature-rua",
+    "cuisine",
+  ]) {
     await page.evaluate((a) => (location.hash = a), adresse);
     await expect(page.locator("#corps h1")).toBeVisible();
     const depasse = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

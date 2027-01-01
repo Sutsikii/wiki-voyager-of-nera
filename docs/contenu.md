@@ -10,6 +10,7 @@ Tout le contenu du jeu est dans `src/data/`. La forme de chaque fiche est décri
 | `ressources.ts`                                      | Ce qui se ramasse, et où                       |
 | `plats.ts`                                           | Cuisine, philtres et bouillons                 |
 | `creatures.ts`                                       | Bestiaire                                      |
+| `coffres.ts`                                         | Ce que contiennent les coffres, par biome      |
 | `familles.ts`                                        | Les tableaux « Quelle différence ? »           |
 | `astuces.ts`                                         | Astuces et bêtises                             |
 | `glitchs.ts`                                         | Glitchs, leurs étapes et leur schéma           |

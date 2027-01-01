@@ -124,6 +124,14 @@ export function Plongee() {
                 "Les plus grandes cachent un coffre avec un artefact de Précurseur, celui qui améliore ton Refuge. Il y en a deux par biome, et les objets réapparaissent.",
             },
             {
+              texte: (
+                <>
+                  Petit, moyen ou grand : <a href="#coffres">ce que contient chaque coffre</a>, biome par
+                  biome.
+                </>
+              ),
+            },
+            {
               texte:
                 "Active les statues d'esprits sur les îles : elles marquent une zone de recherche sur ta carte.",
               date: "2026-07-15",

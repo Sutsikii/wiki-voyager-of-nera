@@ -274,6 +274,10 @@ export function CarteInteractive() {
         quelque part par là ».
       </p>
 
+      <p>
+        Envie de savoir avant d'ouvrir ? Regarde <a href="#coffres">ce que cachent les coffres</a>.
+      </p>
+
       <Sauvegarde
         message={messageProgression}
         surCopie={copierProgression}

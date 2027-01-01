@@ -11,6 +11,7 @@ import { Bateaux } from "../pages/Bateaux";
 import { Bestiaire } from "../pages/Bestiaire";
 import { Biomes } from "../pages/Biomes";
 import { CarteInteractive } from "../pages/carte-interactive";
+import { Coffres } from "../pages/Coffres";
 import { Combat } from "../pages/Combat";
 import { Comparer } from "../pages/Comparer";
 import { Crafts } from "../pages/Crafts";
@@ -104,6 +105,7 @@ export function trouverRoute(adresse: string): Route | null {
     return { titre: rubrique.nom, rubrique: rubrique.id, contenu: <Contenu /> };
   }
   if (adresse === "comparer") return { titre: "Comparer", rubrique: "crafts", contenu: <Comparer /> };
+  if (adresse === "coffres") return { titre: "Coffres", rubrique: "tresor", contenu: <Coffres /> };
   const fiche = fiches.find(({ prefixe }) => adresse.startsWith(prefixe));
   return fiche?.trouver(adresse.slice(fiche.prefixe.length)) ?? null;
 }

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { astuces } from "../../src/data/astuces";
+import { coffres } from "../../src/data/coffres";
 import { creatures } from "../../src/data/creatures";
 import { familles } from "../../src/data/familles";
 import points from "../../src/data/generated/points.json";
@@ -47,6 +48,14 @@ describe("chaque nom anglais mène à un objet du guide", () => {
     ["ingrédients des recettes", recettes.flatMap((r) => r.ingredients.map(([, en]) => en))],
     ["ingrédients des plats", plats.flatMap((p) => p.ingredients.map(([, en]) => en))],
     ["butins des créatures", creatures.flatMap((c) => c.butin.flatMap(([, en]) => (en ? [en] : [])))],
+    [
+      "contenu des coffres",
+      coffres.flatMap((c) =>
+        c.contenu.flatMap(({ garanti = [], objets, peutEtre = [] }) =>
+          [...garanti, ...objets, ...peutEtre].flatMap(([, en, sansFiche]) => (sansFiche ? [] : [en])),
+        ),
+      ),
+    ],
     ["comparaisons", familles.flatMap((f) => f.lignes.map(([en]) => en))],
     ["matériel des glitchs", glitchs.flatMap((g) => g.besoin)],
   ])("%s", (_, noms) => expect(inconnus(noms)).toEqual([]));
