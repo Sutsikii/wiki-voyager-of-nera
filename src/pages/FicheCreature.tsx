@@ -30,17 +30,30 @@ function BoutonCarnet({ id }: { id: string }) {
 }
 
 function Butin({ creature }: { creature: Creature }) {
-  if (!creature.butin.length) return <p className="vide">Butin pas encore relevé.</p>;
+  if (!creature.butin.length)
+    return <p className="vide">{creature.noteButin ?? "Butin pas encore relevé."}</p>;
   return (
-    <div className="puces">
-      {creature.butin.map(([texte, en, incertain]) =>
-        en ? (
-          <PuceObjet key={texte} en={en} apres={incertain ? " ?" : ""} />
-        ) : (
-          <span key={texte}>{texte}</span>
-        ),
+    <>
+      <div className="puces">
+        {creature.butin.map(([texte, en, incertain, precision]) =>
+          en ? (
+            <PuceObjet
+              key={texte}
+              en={en}
+              apres={(incertain ? " ?" : "") + (precision ? ` (${precision})` : "")}
+            />
+          ) : (
+            <span key={texte}>{texte}</span>
+          ),
+        )}
+      </div>
+      {creature.noteButin && (
+        <>
+          <p className="petit">{creature.noteButin}</p>
+          <Pastille statut="jeu" />
+        </>
       )}
-    </div>
+    </>
   );
 }
 

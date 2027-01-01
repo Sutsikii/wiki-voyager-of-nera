@@ -75,8 +75,8 @@ export interface Plat {
 
 export type Rang = "legende" | "boss" | "elite" | "rare";
 
-/** Texte affiché, nom anglais s'il a une fiche, et `true` si on n'en est pas sûr. */
-export type Butin = [texte: string, en: string | null, incertain: boolean];
+/** Texte affiché, nom anglais s'il a une fiche, `true` si on n'en est pas sûr, puis la quantité et la chance. */
+export type Butin = [texte: string, en: string | null, incertain: boolean, precision?: string];
 
 export interface Creature {
   /** Sert à l'adresse de la page : #creature-<id>. */
@@ -89,6 +89,8 @@ export interface Creature {
   comportement: string | null;
   variantes: [nom: string, texte: string][];
   butin: Butin[];
+  /** Comment lire le butin, s'il vient des fichiers du jeu. Ou pourquoi il n'y en a pas. */
+  noteButin?: string;
   conseil: string | null;
   statut: Fiabilite;
   rang: Rang | null;
