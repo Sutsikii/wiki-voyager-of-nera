@@ -55,6 +55,10 @@ export interface Ressource {
   ancienNom?: string;
   alias?: string[];
   note?: string;
+  /** Quantités et chances lues dans les fichiers du jeu (version 0.16.16.52366), sans point final. */
+  recolte?: string;
+  /** D'où vient la provenance, quand ce n'est pas le relevé de décembre 2025. */
+  statut?: Fiabilite;
 }
 
 export interface Plat {

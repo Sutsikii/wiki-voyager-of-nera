@@ -32,7 +32,7 @@ function effetsDuPlat({ sante, endurance, oxygene }: Plat): string {
 }
 
 export function FicheRessource({ ressource }: { ressource: Ressource }) {
-  const { en, fr, biomes, provenance, note } = ressource;
+  const { en, fr, biomes, provenance, recolte, statut, note } = ressource;
   const plat = platDe.get(en);
   const laisseePar = creatures.filter((c) => c.butin.some(([, nom]) => nom === en));
   const lieu = lieuxDesRessources[en];
@@ -70,12 +70,18 @@ export function FicheRessource({ ressource }: { ressource: Ressource }) {
       </div>
       <div className="droite">
         {/* Les provenances ajoutées par le patch du 10 décembre 2026 viennent des notes officielles. */}
-        <Pastille statut={provenance.includes("10 décembre") ? "officiel" : "releve"} />
+        <Pastille statut={statut ?? (provenance.includes("10 décembre") ? "officiel" : "releve")} />
         <Bloc id="o" titre="Où la trouver">
           <p className="chapo">{provenance}.</p>
           {note && <p className="petit">{note}</p>}
           {lieu && <VersCarte lieu={lieu} />}
         </Bloc>
+        {recolte && (
+          <Bloc id="r" titre="Combien tu en récoltes">
+            <p>{recolte}.</p>
+            {statut !== "jeu" && <Pastille statut="jeu" />}
+          </Bloc>
+        )}
         {laisseePar.length > 0 && (
           <Bloc id="p" titre="Laissée par">
             <div className="puces">
