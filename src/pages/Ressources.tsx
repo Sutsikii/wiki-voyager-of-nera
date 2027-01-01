@@ -1,7 +1,6 @@
 import { Filtres } from "../components/Choix";
 import { IconeObjet } from "../components/Icone";
 import { Page } from "../components/Page";
-import { Pastille } from "../components/Pastille";
 import { ressources } from "../data/ressources";
 import { lienVers } from "../lib/catalogue";
 import { useMagasin } from "../lib/magasin";
@@ -35,9 +34,7 @@ export function Ressources() {
             </a>
           ))}
       </div>
-      <p className="petit">
-        <Pastille statut="releve" />
-      </p>
+      <p className="petit">En haut de chaque fiche, une pastille dit d'où vient l'info.</p>
     </Page>
   );
 }
