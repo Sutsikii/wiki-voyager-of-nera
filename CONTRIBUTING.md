@@ -30,6 +30,10 @@ Pas besoin de savoir coder : Claude s'occupe de la technique. Toi, tu dis ce que
 
 Claude connaît les règles du projet : elles sont dans [CLAUDE.md](CLAUDE.md), qu'il lit tout seul. Tu n'as aucun prompt à lui coller.
 
+## À qui appartient ce que tu envoies
+
+Tu restes l'auteur de ton travail. En ouvrant une PR, tu autorises Sutsikii à l'utiliser et à le modifier dans Nunure, gratuitement et sans limite de durée. Tu peux faire un fork pour préparer ta PR, mais pas pour publier ta propre version du site. Le détail est dans [LICENSE](LICENSE).
+
 ## Si les vérifications de la PR sont rouges
 
 GitHub vérifie chaque PR tout seul. Si une croix rouge apparaît, dis à Claude : « Les vérifications de ma PR ont échoué, regarde pourquoi et corrige. »

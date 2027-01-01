@@ -67,6 +67,10 @@ Le site n'est pas encore en ligne. Il reste à :
 - remplir l'adresse de contact dans `src/data/contact.ts` ;
 - vérifier la fluidité de la 3D sur plusieurs PC.
 
+## Licence
+
+Tous droits réservés. Tu peux lire le code et faire un fork pour proposer une PR, mais pas reprendre le projet, en entier ou en partie, pour en faire le tien ni le mettre en ligne ailleurs. Le texte complet est dans [LICENSE](LICENSE).
+
 ## Crédits
 
 Les icônes, modèles 3D, textures et données viennent de Voyagers of Nera, © Treehouse Games, et sont utilisés avec leur accord. Ils restent leur propriété : demande-leur avant de les réutiliser ailleurs. Le logo est dessiné d'après le nunure (Bullwog) du jeu.

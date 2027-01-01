@@ -1,0 +1,85 @@
+Licence de Nunure
+
+Copyright (c) 2026 Sutsikii, Souleven-dev et les autres contributeurs de Nunure.
+Tous droits réservés.
+
+Le code de Nunure est visible par tous, mais ce n'est pas un projet open source.
+Tu peux le lire et aider à l'améliorer. Tu ne peux pas le reprendre pour en
+faire ton propre projet.
+
+Dans ce texte, « le Projet » désigne le contenu de ce repo
+(https://github.com/Sutsikii/wiki-voyager-of-nera) : code, textes, mise en page,
+style et logo, sauf ce qui est listé au point 4.
+
+
+1. Ce que tu peux faire
+
+   a. Lire le Projet sur GitHub.
+
+   b. Pour préparer une contribution, et seulement pour cela : créer un fork sur
+      GitHub, copier le Projet sur ton ordinateur, l'y lancer et le modifier,
+      puis publier tes modifications dans ce fork pour les proposer au repo
+      d'origine par une pull request.
+
+   Ces permissions sont gratuites et personnelles. Le fork doit garder cette
+   licence et les crédits.
+
+
+2. Ce qui est interdit sans accord écrit de Sutsikii
+
+   a. Mettre en ligne le Projet, ou une version modifiée, ailleurs que dans un
+      fork prévu au point 1.
+
+   b. Reprendre tout ou partie du Projet dans un autre site, une autre
+      application ou un autre projet, gratuit ou payant.
+
+   c. Redistribuer, vendre ou placer le Projet sous une autre licence.
+
+   d. Présenter le Projet comme le tien, ou enlever les noms de ses auteurs et
+      les crédits.
+
+   Les permissions du point 1 s'arrêtent dès que tu ne respectes pas cette
+   licence.
+
+
+3. Si tu contribues
+
+   Tu restes l'auteur de ce que tu écris. En proposant une contribution (pull
+   request, commit, texte ou image) :
+
+   a. tu donnes à Sutsikii, gratuitement et de façon non exclusive, le droit de
+      reproduire, afficher au public, modifier, traduire, distribuer et
+      sous-licencier ta contribution, en tout ou partie, sur tout support, pour
+      exploiter et faire évoluer Nunure, dans le monde entier et pour toute la
+      durée légale des droits d'auteur ;
+
+   b. tu confirmes que tu en es l'auteur, ou que tu as le droit de la proposer,
+      et tu signales ce qui vient d'ailleurs.
+
+
+4. Ce que cette licence ne couvre pas
+
+   a. Les icônes, modèles 3D, textures, cartes, photos, noms et données venant de
+      Voyagers of Nera. Ils sont la propriété de Treehouse Games ou de leurs
+      propriétaires respectifs. Cette licence ne donne aucun droit dessus :
+      demande-leur avant de les réutiliser.
+
+   b. Les bibliothèques et polices utilisées par le Projet (React, three.js,
+      Nunito, Platypi...). Elles gardent leur propre licence.
+
+
+5. Ce que cette licence ne change pas
+
+   Elle ne retire aucun droit que la loi t'accorde, comme la courte citation, ni
+   ceux que les conditions d'utilisation de GitHub donnent à ses utilisateurs sur
+   les repos publics, comme voir le repo et en créer un fork sur GitHub.
+
+
+6. Garantie
+
+   Le Projet est fourni tel quel, sans garantie. Dans les limites permises par la
+   loi, ses auteurs ne sont pas responsables des dommages liés à son utilisation.
+
+
+Pour demander une autorisation, ouvre une issue :
+https://github.com/Sutsikii/wiki-voyager-of-nera/issues
