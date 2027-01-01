@@ -19,6 +19,7 @@ import { Esprits } from "../pages/Esprits";
 import { FicheCraft } from "../pages/FicheCraft";
 import { FicheCreature } from "../pages/FicheCreature";
 import { FicheRessource } from "../pages/FicheRessource";
+import { Multijoueur } from "../pages/Multijoueur";
 import { Niveau } from "../pages/Niveau";
 import { Patchs } from "../pages/Patchs";
 import { Plongee } from "../pages/Plongee";
@@ -38,6 +39,7 @@ export interface Route {
 const pagesDuMenu: Record<string, ComponentType> = {
   debuter: PremiereHeure,
   niveau: Niveau,
+  multijoueur: Multijoueur,
   base: Base,
   bateaux: Bateaux,
   crafts: Crafts,

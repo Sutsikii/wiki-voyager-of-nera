@@ -143,6 +143,10 @@
   display: grid;
   gap: 12px;
 }
+.faits + .petit,
+.trois + .petit {
+  margin-top: 14px;
+}
 .faits li {
   background: var(--pierre);
   border-radius: 4px;

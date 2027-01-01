@@ -177,7 +177,7 @@ export function Niveau() {
         <Pastille statut="jeu" /> C'est le niveau où la recette s'ouvre dans l'Arbre du savoir. Celles qui se
         trouvent en explorant ou qui viennent d'un bonus n'apparaissent pas ici.
       </p>
-      <PageSuivante id="base" />
+      <PageSuivante id="multijoueur" />
     </Page>
   );
 }

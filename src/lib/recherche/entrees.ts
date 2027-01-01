@@ -33,6 +33,7 @@ const TEXTE_DE_LA_CARTE = enTexte(
 /** Ce qu'on peut aussi taper pour trouver une page. */
 const TEXTE_DES_PAGES: Record<string, string> = {
   tresor: TEXTE_DE_LA_CARTE,
+  multijoueur: "multijoueur serveur dédié code invitation héberger hôte rejoindre",
   niveau: "xp level débloquer débloque progression arbre du savoir équipement",
 };
 
