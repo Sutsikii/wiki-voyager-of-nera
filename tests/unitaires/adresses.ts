@@ -13,6 +13,9 @@ export const adresses = [
   "coffres",
   ...familles.map(({ id }) => `comparer-${id}`),
   ...glitchs.map(({ id }) => `glitch-${id}`),
+  // Glitchs retirés : leurs liens déjà partagés mènent à la page des astuces.
+  "glitch-torpille",
+  "glitch-plongee-infinie",
   ...creatures.map(({ id }) => `creature-${id}`),
   ...recettes.map(({ id }) => `craft-${id}`),
   ...ressources.map(({ en }) => lienVers(en).slice(1)),

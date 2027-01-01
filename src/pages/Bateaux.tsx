@@ -4,7 +4,6 @@ import { Bloc } from "../components/Bloc";
 import { Onglets } from "../components/Choix";
 import { Faits } from "../components/Faits";
 import { FicheCourte } from "../components/FicheCourte";
-import { IconeObjet } from "../components/Icone";
 import { Modele } from "../components/Modele";
 import { Page } from "../components/Page";
 import { PageSuivante } from "../components/PageSuivante";
@@ -105,14 +104,6 @@ export function Bateaux() {
           />
         </div>
       </Bloc>
-
-      <a className="reprise" href="#glitch-torpille">
-        <IconeObjet en="Basic Skimmer" taille="moyenne" />
-        <span>
-          <b>Plus rapide que le bateau : la torpille</b>
-          Un glitch qui te propulse hors de l'eau avec ton Vogueur.
-        </span>
-      </a>
 
       <Bloc id="coule" titre="Ton bateau a coulé ?" genre="alerte">
         <p>

@@ -47,8 +47,8 @@ test("le bouton retour du navigateur ramène à la même hauteur", async ({ page
 });
 
 test("un glitch se joue en 3D", async ({ page }) => {
-  await page.goto("/#glitch-torpille");
-  await expect(page.locator("#glitch-torpille.en3d canvas")).toBeVisible({ timeout: 20_000 });
+  await page.goto("/#glitch-archer-volant");
+  await expect(page.locator("#glitch-archer-volant.en3d canvas")).toBeVisible({ timeout: 20_000 });
 });
 
 test("aucune page ne déborde en largeur", async ({ page }) => {
@@ -137,7 +137,7 @@ test("tout se charge depuis un sous-dossier, sans rien demander à un autre site
   });
   await page.goto(dossier);
   await expect(page.locator("#hero canvas")).toHaveCount(1);
-  for (const adresse of ["crafts", "tresor", "patchs", "biomes", "creature-rua", "glitch-torpille"]) {
+  for (const adresse of ["crafts", "tresor", "patchs", "biomes", "creature-rua", "glitch-archer-volant"]) {
     await page.evaluate((a) => (location.hash = a), adresse);
     await expect(page.locator("#corps h1")).toBeVisible();
     // « networkidle » ne vaut que pour un chargement complet, pas pour un changement après le #.

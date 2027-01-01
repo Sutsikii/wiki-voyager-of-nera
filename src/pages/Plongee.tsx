@@ -94,14 +94,6 @@ export function Plongee() {
         <Source date="2026-06-25" />
       </Bloc>
 
-      <a className="reprise" href="#glitch-plongee-infinie">
-        <IconeObjet en="Tide Crystal" taille="moyenne" />
-        <span>
-          <b>La plongée infinie</b>
-          Notre glitch pour aller partout sans masque et sans manquer d'air.
-        </span>
-      </a>
-
       <Bloc id="couteau" titre="Quel couteau pour quelle ressource">
         <ol className="couteaux">
           {plongee.couteaux.map(({ nom, recolte }, i) => (

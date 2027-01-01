@@ -57,6 +57,9 @@ const pagesDuMenu: Record<string, ComponentType> = {
   signaler: Signaler,
 };
 
+/** Glitchs retirés du guide : leurs adresses déjà partagées mènent à la page des astuces. */
+const GLITCHS_RETIRES = ["torpille", "plongee-infinie"];
+
 /** Les fiches, dont l'adresse commence par un préfixe : #craft-glider, #creature-rua... */
 const fiches: { prefixe: string; trouver: (id: string) => Route | null }[] = [
   {
@@ -65,10 +68,12 @@ const fiches: { prefixe: string; trouver: (id: string) => Route | null }[] = [
   },
   {
     prefixe: "glitch-",
-    trouver: (id) =>
-      glitchs.some((g) => g.id === id)
-        ? { titre: trouverRubrique("astuces").nom, rubrique: "astuces", contenu: <Astuces glitch={id} /> }
-        : null,
+    trouver: (id) => {
+      const publie = glitchs.some((g) => g.id === id);
+      if (!publie && !GLITCHS_RETIRES.includes(id)) return null;
+      const contenu = <Astuces glitch={publie ? id : undefined} />;
+      return { titre: trouverRubrique("astuces").nom, rubrique: "astuces", contenu };
+    },
   },
   {
     prefixe: "creature-",
