@@ -29,10 +29,8 @@ export function Astuces({ glitch }: { glitch?: string }) {
       intro="Ce que le jeu ne dit pas toujours, et de quoi rigoler à plusieurs."
       icone="ile:astuces"
     >
-      <Bloc id="labo" titre="Le labo : nos glitchs" genre="futur">
-        <p>
-          Trouvés en jouant entre nous. Un patch peut les retirer du jour au lendemain, alors profites-en.
-        </p>
+      <Bloc id="labo" titre="Le labo : notre glitch" genre="futur">
+        <p>Trouvé en jouant entre nous. Un patch peut le retirer du jour au lendemain, alors profites-en.</p>
         <div className="glitchs">
           {glitchs.map((g) => (
             <Glitch key={g.id} glitch={g} />

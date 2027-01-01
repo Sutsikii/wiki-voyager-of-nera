@@ -21,7 +21,7 @@ Chaque couche ne se sert que de celles du dessous : une page utilise des composa
 
 ## Adresses
 
-L'adresse d'une page vient après un `#` : `#crafts`, `#craft-stone-pickaxe`, `#creature-rua`, `#ressource-effilithe`, `#comparer-pioches`, `#glitch-torpille`. L'hébergeur n'a donc rien à régler, et les liens partagés avant le passage à React marchent toujours.
+L'adresse d'une page vient après un `#` : `#crafts`, `#craft-stone-pickaxe`, `#creature-rua`, `#ressource-effilithe`, `#comparer-pioches`, `#glitch-archer-volant`. L'hébergeur n'a donc rien à régler, et les liens partagés avant le passage à React marchent toujours.
 
 `navigation/routes.tsx` dit quelle page ouvrir. Une adresse inconnue ramène à l'accueil. `navigation/adresse.ts` gère la hauteur de page, y compris au retour en arrière. C'est assez court pour se passer d'une bibliothèque.
 

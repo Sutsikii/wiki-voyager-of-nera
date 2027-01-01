@@ -58,7 +58,7 @@ export class Scene {
   lecture = !mouvementReduit;
   /** La scène est-elle à l'écran ? */
   visible = false;
-  /** Profondeur choisie, pour la torpille. */
+  /** Palier choisi, pour les glitchs qui en ont. */
   palier = 2;
   etape = -1;
   /** Temps écoulé depuis la création, sans jamais revenir en arrière : il anime l'eau. */
