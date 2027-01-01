@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { Bloc } from "../components/Bloc";
+import { CarteCompetence } from "../components/CarteCompetence";
 import { Onglets } from "../components/Choix";
 import { Faits } from "../components/Faits";
-import { FicheCourte } from "../components/FicheCourte";
 import { Modele } from "../components/Modele";
 import { Page } from "../components/Page";
 import { PageSuivante } from "../components/PageSuivante";
+import { Pastille } from "../components/Pastille";
 import { Source } from "../components/Source";
 import { VersCarte } from "../components/VersCarte";
 import { esprits } from "../data/esprits";
+import type { Biome } from "../data/types";
 import { variables } from "../lib/style";
 import { majuscule } from "../lib/texte";
 
@@ -18,6 +20,14 @@ const VOIES = {
   Eau: { titre: "Voie de l'Eau", couleur: "#a8e8ff" },
   Vent: { titre: "Voie du Vent", couleur: "#bff5b8" },
 };
+
+const apprisesDans = (biome: Biome) => esprits.competences.filter((c) => c.biome === biome && !c.ancestrale);
+const GROUPES = [
+  { titre: "Dans l'Étreinte", competences: apprisesDans("Étreinte") },
+  { titre: "Dans le Canyon de corail", competences: apprisesDans("Canyon de corail") },
+  { titre: "Dans le Grand-Bois", competences: apprisesDans("Grand-Bois") },
+  { titre: "Avec les Esprits ancestraux", competences: esprits.competences.filter((c) => c.ancestrale) },
+];
 
 function ChoixDeVoie() {
   const [choisie, setChoisie] = useState(() => esprits.voies.findIndex((v) => v.nom === "Eau"));
@@ -60,13 +70,25 @@ export function Esprits() {
         <Faits liste={esprits.mana} />
       </Bloc>
 
-      <Bloc id="capacites" titre="Les capacités connues">
-        <div className="trois">
-          {esprits.capacites.map(({ nom, effet, date }) => (
-            <FicheCourte key={nom} titre={nom} texte={majuscule(effet)} date={date} />
-          ))}
-        </div>
-        <p className="petit">Il en existe d'autres. On les ajoutera quand on les aura relevées en jeu.</p>
+      <Bloc id="competences" titre="Les compétences spirituelles">
+        <p>
+          Ce sont tes capacités d'esprit. Certains esprits t'en apprennent une quand tu les sauves : la{" "}
+          <a href="#tresor">carte interactive</a> dit laquelle.
+        </p>
+        {GROUPES.map(({ titre, competences }) => (
+          <div key={titre} className="competences">
+            <h3>{titre}</h3>
+            <div>
+              {competences.map((competence) => (
+                <CarteCompetence key={competence.id} competence={competence} />
+              ))}
+            </div>
+          </div>
+        ))}
+        <p className="petit">
+          <Pastille statut="jeu" /> Coûts et recharges de base, sans bonus. « Puissance » dit ce que ta
+          Puissance augmente.
+        </p>
       </Bloc>
 
       <Bloc id="sauver" titre="Trouver et sauver un esprit">

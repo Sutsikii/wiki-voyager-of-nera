@@ -22,6 +22,7 @@ describe("la recherche", () => {
     expect(premier).toMatchObject({ lien: "#combat", bloc: "s-base" });
   });
   it("ne confond pas « eau » et « bateau »", () => expect(titres("eau")).not.toContain("Bateaux"));
+  it("trouve une compétence d'esprit", () => expect(titres("torrent")[0]).toBe("Torrent"));
   it("ne renvoie rien pour un mot sans rapport", () => expect(titres("xqzk")).toEqual([]));
   it("supporte un mot réservé de JavaScript", () => expect(() => titres("constructor")).not.toThrow());
   it("propose six entrées tant que rien n'est tapé", () => expect(entreesPopulaires).toHaveLength(6));

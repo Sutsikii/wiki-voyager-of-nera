@@ -3,7 +3,7 @@ import type { Ingredient } from "../../src/data/types";
 import { ingredientsPour, totalARamasser } from "../../src/lib/fabrication";
 import { creerMagasin } from "../../src/lib/magasin";
 import { lireStockage } from "../../src/lib/stockage";
-import { dateEnFrancais, enAdresse, normaliser } from "../../src/lib/texte";
+import { dateEnFrancais, dureeEnFrancais, enAdresse, normaliser } from "../../src/lib/texte";
 
 describe("fabrication", () => {
   it("remonte jusqu'aux ressources à ramasser", () => {
@@ -43,6 +43,15 @@ describe("texte", () => {
   it("écrit les dates en français", () => {
     expect(dateEnFrancais("2026-12-01")).toBe("1er décembre 2026");
     expect(dateEnFrancais("2026-08-24")).toBe("24 août 2026");
+  });
+  it("écrit les durées en français", () => {
+    expect([0.5, 45, 100, 120, 485].map(dureeEnFrancais)).toEqual([
+      "0,5 s",
+      "45 s",
+      "1 min 40",
+      "2 min",
+      "8 min 05",
+    ]);
   });
 });
 

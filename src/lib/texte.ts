@@ -42,3 +42,10 @@ export function dateEnFrancais(date: string): string {
   const [annee, mois, jour] = date.split("-").map(Number);
   return `${jour === 1 ? "1er" : jour} ${MOIS[mois - 1]} ${annee}`;
 }
+
+/** 0.5 → « 0,5 s », 45 → « 45 s », 100 → « 1 min 40 ». */
+export function dureeEnFrancais(secondes: number): string {
+  if (secondes < 60) return `${String(secondes).replace(".", ",")} s`;
+  const reste = secondes % 60;
+  return `${Math.floor(secondes / 60)} min${reste ? ` ${String(reste).padStart(2, "0")}` : ""}`;
+}

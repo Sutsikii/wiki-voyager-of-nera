@@ -152,10 +152,29 @@ export interface VoieElementaire {
   note?: string;
 }
 
+/** Une compétence spirituelle. Son nom français est celui du jeu. */
+export interface Competence {
+  /** Sert à l'icône : competence:<id>. */
+  id: string;
+  nom: string;
+  en: string;
+  effet: string;
+  /** Ce que la Puissance augmente. */
+  puissance?: string;
+  /** Coût en mana. Vide pour les Esprits ancestraux, qui n'en demandent pas. */
+  mana?: number;
+  /** En secondes. */
+  recharge: number;
+  /** Le biome de l'esprit qui l'apprend. */
+  biome: Biome;
+  /** Donnée par l'Esprit ancestral du biome. */
+  ancestrale?: boolean;
+}
+
 export interface DonneesEsprits {
   voies: VoieElementaire[];
   mana: Fait[];
-  capacites: { nom: string; effet: string; date: DateIso }[];
+  competences: Competence[];
   progression: Fait[];
 }
 
